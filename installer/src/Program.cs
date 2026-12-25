@@ -141,6 +141,12 @@ namespace NexLootSetup
             }
         }
 
+        [DllImport("user32.dll", CharSet = CharSet.Unicode)] static extern IntPtr FindWindow(string cls, string title);
+        [DllImport("user32.dll")] static extern bool SetForegroundWindow(IntPtr h);
+        [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr h, int how);
+        [DllImport("user32.dll")] static extern bool IsIconic(IntPtr h);
+        static bool Front() { IntPtr h = FindWindow(null, "NexLoot Setup"); if (h == IntPtr.Zero) return false; if (IsIconic(h)) ShowWindow(h, 9); SetForegroundWindow(h); return true; }
+
         [STAThread]
         static int Main(string[] args)
         {
@@ -150,7 +156,7 @@ namespace NexLootSetup
                 if (Windows)
                 {
                     one = new Mutex(true, @"Local\NexLootSetup", out neu); again = new EventWaitHandle(false, EventResetMode.AutoReset, @"Local\NexLootSetupZeigen");
-                    if (!neu) { again.Set(); return 0; }                                          // läuft schon: dessen Fenster zeigen
+                    if (!neu) { if (!Front()) again.Set(); return 0; }                            // läuft schon: dessen Fenster nach vorn holen, sonst neu öffnen
                 }
                 Web.Init(); var p = new Payload(); var h = new Host(); h.Flow = new Flow(p, h); h.Srv = new LocalServer(p, h.Flow.Api, h.Live);
                 Log("Start, Version " + Version);
