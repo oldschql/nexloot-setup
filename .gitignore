@@ -1,0 +1,6 @@
+installer/payload.zip
+out/
+bin/
+obj/
+bilder/
+__pycache__/

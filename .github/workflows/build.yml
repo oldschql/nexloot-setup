@@ -1,0 +1,43 @@
+name: Build and test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pack
+        run: python tools/pack.py installer/payload.zip
+      - name: Build
+        run: |
+          dotnet build installer/NexLootSetup.csproj -c Release -o out/release --nologo
+          dotnet build installer/NexLootSetup.csproj -c Release -o out/test -p:NexTest=1 --nologo
+      - name: Test on Windows
+        run: |
+          pip install --quiet playwright
+          python test/t_windows.py "out/test/NexLoot Setup.exe" "out/release/NexLoot Setup.exe"
+      - name: Windows Defender
+        if: always()
+        shell: pwsh
+        run: |
+          $f = (Resolve-Path 'out/release/NexLoot Setup.exe').Path
+          "SHA-256: " + (Get-FileHash $f).Hash
+          $mp = Get-ChildItem 'C:\ProgramData\Microsoft\Windows Defender\Platform\*\MpCmdRun.exe', 'C:\Program Files\Windows Defender\MpCmdRun.exe' -ErrorAction SilentlyContinue | Select-Object -Last 1
+          if ($mp) { & $mp.FullName -Scan -ScanType 3 -File $f -DisableRemediation; "Result: $LASTEXITCODE" } else { 'no Defender on this machine' }
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: bilder
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NexLoot-Setup
+          path: out/release/NexLoot Setup.exe

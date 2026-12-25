@@ -1,0 +1,42 @@
+## Interface: 16001
+## Title: NexLoot
+## Notes: Loot Council: Spieler melden Bedarf, der Council stimmt ab, der Pluendermeister teilt zu. Mit Prio-Listen.
+## Notes-enUS: Loot council: players state their need, the council votes, the master looter assigns. With priority lists.
+## Author: Eigenbau
+## Version: 0.64.0
+## SavedVariables: NexLootDB
+## IconTexture: Interface\AddOns\NexLoot\NexLoot-Icon
+## X-Curse-Project-ID: 1741453
+
+Locale_en.lua
+NexLoot.lua
+Host.lua
+Vote.lua
+Rights.lua
+Coins.lua
+LootRules.lua
+Messages.lua
+Widgets.lua
+MainWindow.lua
+LootWindow.lua
+Council.lua
+VoteWindow.lua
+DatabaseWindow.lua
+Windows.lua
+LootSettings.lua
+Options.lua
+CoinsWindow.lua
+Guild.lua
+Recipes.lua
+RaidSetup.lua
+Prio.lua
+ConsData.lua
+Consumables.lua
+ConsWindow.lua
+ConsReady.lua
+Ammo.lua
+Records.lua
+Notes.lua
+Events.lua
+Slash.lua
+WebData.lua

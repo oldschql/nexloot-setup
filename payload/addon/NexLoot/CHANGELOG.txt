@@ -1,0 +1,1037 @@
+NexLoot - Änderungen
+=====================
+
+0.64.0
+  * Neu: Boss-Rekorde. Nach jedem Boss im Raid zeigt NexLoot eure Zeit groß oben im Bild: erster Kill, neuer Gildenrekord und wie
+    viel schneller, oder wie weit ihr weg wart. Dazu eine Zeile im Chat, die nur du siehst.
+  * /nex rekorde zeigt die Bestzeit jedes Bosses. Dort kannst du dir die Einblendung ansehen, sie verschieben oder ausschalten.
+  * Die Zeiten kommen aus deinen letzten Raidabenden und werden im Raid mit den anderen abgeglichen. Offiziere können einen
+    falschen Rekord löschen.
+  * Webapp: Die Rekorde stehen dort unter „Statistik“ und auf der Seite jedes Raidabends.
+  * Webapp am Handy: Nex gibt es jetzt als App mit eigenem Symbol und Mitteilungen, wenn das Setup steht und eine Stunde vor dem
+    Raid. So geht es: in der Webapp auf deinen Namen tippen, dann „App & Mitteilungen“.
+
+0.63.0
+  * Neu: Munition für Jäger in der Pflichtliste. Offiziere legen in der Webapp (Consumables, Pflichtliste, Jäger) oder im Spiel
+    (/nex cons liste) fest, welche Pfeile und Kugeln beim Boss drin sein sollen. Gezählt wird, was beim Pull angelegt ist.
+    Wer erst in den ersten 15 Sekunden wechselt, hat sie auch.
+  * Bereitschaftscheck und /nex check: Hast du die gute Munition dabei, aber noch die billige drin, steht sie im Fenster.
+    Ein Klick auf „Anlegen“ wechselt.
+  * Zwischen den Bossen darf die billige drin sein: In der Übersicht der Offiziere fehlt Munition nur, wenn du gar keine gute
+    dabei hast. Unter 200 Stück steht sie als „Vorrat knapp“ da.
+  * Neu: NexLoot sagt dir, wenn es eine neue Version gibt, einmal am Tag im Chat und oben neben der Versionsnummer.
+
+0.62.11
+  * Große Fehlersuche im ganzen Addon. Bitte alle aktualisieren: Der Abgleich ist nur dann ganz zuverlässig, wenn alle die neue Version haben.
+  * Behoben: Der Munitions-Knopf hat im Spiel nie gewechselt und keine Anzahl gezeigt. Jetzt geht beides. Hast du nur eine Sorte
+    in der Tasche, sagt er das. Beim Vergrößern bleibt er an seinem Platz.
+  * Behoben: Essen wurde weiter falsch erkannt, wenn beim Essen ein eigener Buff kam (z. B. Seelenstärke beim Priester). Jetzt
+    zählt nur noch „Satt“, das falsch Gelernte wird einmal vergessen.
+  * Bereitschaftscheck: Auch wer ihn selbst startet, sieht das Fenster jetzt, solange etwas Pflicht ganz fehlt. Ist alles da,
+    geht es von selbst zu.
+  * Behoben: Nach /reload oder neuem Einloggen mitten in der Vergabe fehlten manchmal Items oder Antworten, auch beim Raidleiter.
+    NexLoot holt sich jetzt alles nach.
+  * Behoben: Änderten zwei Leute fast gleichzeitig etwas (Vergabe, Löschen, Anwesenheit), konnte ein Eintrag verloren gehen.
+    Jetzt bleiben beide.
+  * Behoben: Wer im Kampf wiederbelebt wurde, dessen Consumables wurden für diesen Kampf zu früh ausgewertet.
+  * Während eines Bosskampfs sperrt WoW den Chat für Addons. Nachrichten von NexLoot warten jetzt und kommen gleich nach dem Kampf.
+  * Behoben: Die Rezeptsuche mit nur ein oder zwei Buchstaben brachte einen Fehler.
+
+0.62.10
+  * Bereitschaftscheck: Fehlt etwas Pflicht ganz (z. B. Waffenöl), bleibt das Fenster offen, auch nach „Bereit“ und wenn nichts
+    davon in der Tasche ist. Bisher ging es dann sofort zu und man sah nur eine Chatzeile. Zu mit X oder beim Pull.
+
+0.62.9
+  * Behoben: Essen fehlte manchmal nie in der Liste, auch ohne Buff-Food. NexLoot hatte beim Essen einen fremden Buff
+    (z. B. Seelenstärke, die gerade kam) als „Essen“ gelernt. Jetzt lernt es nur noch eigene Buffs; die alten gelernten werden einmal vergessen.
+  * Neu: /nex essen zeigt, welcher Buff gerade als Essen zählt.
+
+0.62.8
+  * Die Ansage im Raid nennt nur noch die Art (z. B. BiS oder Upgrade), ohne „Council“/„Plündermeister“ und ohne Stimmen.
+    Council-Fenster, Historie und Webapp zeigen die Stimmen weiterhin.
+
+0.62.7
+  * Behoben: Das /nex-check-Fenster bemerkt jetzt auch, wenn ein Buff knapp wird oder ausläuft, während es offen ist
+    (z. B. „Satt“ unter 5 Minuten) – die Zeile erscheint dann von selbst. Bisher erst nach einer anderen Änderung.
+
+0.62.6
+  * Munitions-Knopf: mit Strg + Mausrad größer oder kleiner stellen (50 % bis 200 %), NexLoot merkt sich die Größe.
+
+0.62.5
+  * Behoben: Lua-Warnung „Error loading NexLoot/WebData.lua“ – die (leere) WebData.lua ist jetzt wirklich im Paket.
+
+0.62.4
+  * Munitions-Knopf: steht jetzt auch rechts neben dem Bereitschaftscheck-Fenster (/nex check und beim Bereitschaftscheck),
+    solange es offen ist – auch außerhalb vom Raid.
+  * Behoben: Lua-Warnung „Error loading NexLoot/WebData.lua“ seit 0.62.0 – die (leere) WebData.lua ist wieder im Paket.
+
+0.62.3
+  * Munitions-Knopf: /nex munition schaltet jetzt um – einmal ein, noch einmal aus. Klappt das Anzeigen im Spiel nicht,
+    steht der Grund im Chat (statt dass nur der Hinweis kommt).
+
+0.62.2
+  * Neu für Jäger: Munitions-Knopf (im Raid; /nex munition). Linksklick wechselt zwischen Boss- und Trash-Munition,
+    Rechtsklick stellt ein, welche Sorte wofür (Pfeile oder Kugeln, je nach Waffe). Beim Bereitschaftscheck blinkt er,
+    wenn noch Trash-Munition drin ist. Optional automatisch: beim Bereitschaftscheck Boss-Munition, nach dem Boss wieder
+    Trash-Munition (im Kampf wird nie gewechselt). Neu: Flinkfederpfeil und Flinkschlagschuss.
+
+0.62.1
+  * Obsidian: Im Council-Fenster läuft über das BiS-Abzeichen alle paar Sekunden ein heller Glanz (nur im Farbschema Obsidian).
+  * Aufgeräumt: ungenutzter Code entfernt (keine Änderung im Verhalten).
+
+0.62.0
+  * Neues Farbschema „Obsidian“ (Zahnrad -> Farbschema): sehr dunkles, leicht blaues Glas, blauer Akzent, die Fenster
+    haben einen feinen leuchtenden Rand, die Kopfzeile eine Akzentlinie. Die anderen Schemata bleiben wählbar.
+    Größer stellen wie bisher je Fenster: Strg + Mausrad oder die Ecke unten rechts ziehen.
+
+0.61.4
+  * Council-Fenster: Wer beim Kill nicht dabei war, steht jetzt ganz oben in der Liste (über BiS), damit man es sofort sieht -
+    „Passen“ mit der Notiz „war nicht dabei“ in Rot. (0.61.3: unten bei „Passen“.)
+
+0.61.3
+  * Raid-Setup: Shift-Klick auf „Alle einladen“ lädt auch die Ersatzbank ein (normaler Klick wie bisher: nur die Gruppen).
+    Im Chat: /nex setup einladen bank. Der Tooltip des Knopfs sagt das wieder.
+  * Council-Fenster: Wer beim Kill nicht dabei war, steht jetzt unten in der Liste bei „Passen“, mit der Notiz „war nicht dabei“
+    (statt in einer Zeile über der Liste). Abstimmen und zuteilen geht für ihn nicht.
+
+0.61.2
+  * Aufgeräumt: Die Tooltips der Knöpfe zeigen nur noch den Titel - die erklärende Zeile darunter ist weg, und steht im Titel nur,
+    was ohnehin auf dem Knopf steht, kommt gar kein Tooltip. Weniger Hinweistexte im Loot-Fenster, unter der Loot-Übersicht, bei
+    „Buffs & Debuffs“ und der Rotation und in einigen Tooltips. Was man nur per Rechtsklick findet, steht weiter da.
+  * Coins raus: Die Historie zeigt keine Coin-Einträge mehr (kein „Nur Coins (alt)“), die alte Wahl „Nex-Coins“ heißt „Upgrade“.
+    Die alten Stände bleiben gespeichert.
+
+0.61.1
+  * Consumables, Bosskämpfe: Wer später in den Raid kommt, wird jetzt sicher aufgezeichnet. Bisher konnte NexLoot bei ihm
+    „aus“ bleiben: Seine Frage, ob NexLoot im Raid an ist, wartete hinter einer offenen Loot-Abstimmung, und die Antwort eines
+    Offiziers ging verloren, wenn die eigene Gildenliste gerade noch nicht geladen war (frisch eingeloggt). Am 16.12. fehlten so
+    von einem Spieler, der nach dem ersten Boss dazukam, drei Bosse. Jetzt geht die Frage sofort raus, die Antwort wird gemerkt,
+    bis die Gildenliste da ist, und nach jedem Bosskampf sagt ein Offizier mit NexLoot noch einmal, dass NexLoot an ist - so wird
+    spätestens ab dem nächsten Boss aufgezeichnet. Wirkt, wenn Spieler und Offiziere 0.61.1 haben.
+
+0.61.0
+  * Consumables, Bosskämpfe: Fehlt nach einem Kampf die Meldung eines Spielers (Stand beim Pull oder Kampfwerte), fragen die
+    Offiziere und die Raidleitung automatisch nach (25 s, 1:30 und 4 Minuten nach dem Kampf, nie während eines Bosskampfs) -
+    jeder hat seinen Kampf gespeichert und schickt ihn noch einmal. Im Chat des Offiziers steht einmal, bei wem nachgefragt wurde.
+    Antworten können Spieler mit 0.61.0.
+  * Consumables, Bosskämpfe: Der Raid wird jetzt bei jedem Bosskampf gespeichert (vorher einmal je Abend - Onyxia nach Hyjal
+    stand unter Hyjal). Die Meldungen sagen dazu, wie lang der Kampf war - eine späte Meldung macht ihn nicht mehr länger.
+  * Raid-Setup, Rotation: Spielt jemand bei einem Boss seine zweite Rolle (Webapp, „Comp je Boss“), steht das in der Liste
+    („rein: Lyria (als Heiler)“), im Tooltip und in deiner Zeile („als Heiler bei …“). Das Wechsel-Flüstern sagt es auch:
+    „Du kommst rein - als Heiler“, und wer drin bleibt, aber die Rolle wechselt: „Du bleibst drin - jetzt als Heiler“.
+    „Immer drin“ (Raidlead, Plündermeister) steht unter der Liste.
+  * Entzauberer aus dem Raid-Setup: Ist im Setup in der Webapp ein Entzauberer eingetragen (und er ist im Raid), nimmt der
+    Host ihn automatisch - /nex entzauberer ist nicht mehr nötig. Stellst du während des Raids selbst einen ein (oder aus),
+    gilt deiner. Loot-Einstellungen: rechts neben dem Feld steht, wer laut Setup heute entzaubert.
+  * Versionen: NexLoot merkt sich die Versionen der anderen (/nex version) - die Companion-App (ab 1.22) zeigt sie in der
+    Webapp unter Verwaltung.
+
+0.60.4
+  * Consumables, Bosskämpfe: Wird die Pflichtliste geändert (z. B. „Flask of the Titans“ zählt jetzt auch beim Schurken), wertet
+    NexLoot die gespeicherten Bosskämpfe (letzte 8 Raidabende) beim nächsten Login neu aus - aber nur entlastend: was jetzt
+    zählt, fehlt nicht mehr; Plätze, die neu dazugekommen sind, fehlen nachträglich nicht. Die Companion-App eines Offiziers
+    lädt die geänderten Kämpfe danach hoch (beim Ausloggen oder /reload). Gilt bei Offizieren mit 0.60.4.
+
+0.60.3
+  * Consumables: Ohne Waffe in der Nebenhand (Zweihandwaffe, Schild, Gegenstand für die Schildhand) zählt die Nebenhand
+    (Stein/Öl auf der zweiten Waffe) jetzt als drin - beim Bereitschaftscheck (/nex check), im Stand für die Offiziere und bei
+    den Bosskämpfen. Vorher stand z. B. beim Krieger oder Jäger mit Zweihänder „Nebenhand fehlte“. Wirkt bei jedem, der 0.60.3
+    hat (auch wenn die Offiziere noch eine ältere Version haben).
+
+0.60.2
+  * Bedarf melden: Die Notiz zur Antwort darf jetzt 60 Zeichen lang sein (vorher 30, mit Umlauten noch weniger). Im Council
+    steht sie in der Zeile des Spielers, ganz im Tooltip (Maus auf den Spieler). Wer die volle Länge sehen will, braucht 0.60.2 -
+    ältere Versionen kürzen auf 30.
+  * Automatisch „Passen“ (Item im Tooltip rot): Die Notiz „kann ich nicht tragen“ steht nicht mehr im Notizfeld. Wählt man
+    danach selbst eine andere Antwort (z. B. BiS), geht sie nicht mehr mit - vorher stand dann beim Council „BiS“ mit
+    „kann ich nicht tragen“.
+
+0.60.1
+  * Consumables, Bosskämpfe: Die Werte nach einem Kampf warten nicht mehr, bis die Loot-Abstimmung vorbei ist, und gehen im
+    nächsten Bosskampf nicht mehr verloren. Vorher fehlten dadurch bei einem Kampf fast alle Spieler, oder eine verspätete
+    Meldung zählte als eigener Kampf (derselbe Boss ein paar Minuten später mit nur einem Spieler). Wirkt bei jedem, der
+    0.60.1 hat - also bitte alle updaten.
+  * Nachrichten, die WoW während eines Bosskampfs sperrt, wartet NexLoot jetzt ab (bis 15 Minuten), statt sie nach 2 Minuten
+    wegzuwerfen.
+  * Loot Council: In der Item-Liste links haben Items, bei denen du schon abgestimmt hast, einen grünen Rand und oben rechts
+    einen grünen Haken (Maus drüber: deine Stimme).
+  * Loot Council: Den Knopf „Entzaubern“ unten gibt es jetzt auch, während der Council abstimmt - für Items, bei denen man gar
+    nicht abstimmen muss (nur der Host). Hat jemand Bedarf gemeldet (BiS, Upgrade ...), fragt NexLoot vorher. Ist noch kein
+    Entzauberer eingestellt, sagt der Knopf, wie es geht (/nex entzauberer Name).
+
+0.60.0
+  * NexLoot merkt sich beim Looten, welcher Boss welches Item gedroppt hat (bis 10 Minuten nach dem Kill, nur Items ab Rar
+    vom Boss selbst). Die Companion-App 1.21.0 eines Offiziers lädt es hoch. Damit weiß „Setup zusammenstellen“ in der
+    Webapp (Reiter „Comp je Boss“), wer bei welchem Boss rein sollte, weil er ein Item von dort noch auf der Wishlist hat.
+  * Wunschliste: bis zu 20 Items statt 10 (wie in der Webapp 0.58). Auf der Seite „Wunschliste“ scrollt die Liste ab 11 Items.
+    Wer noch eine ältere NexLoot-Version hat, sieht von einer langen Liste nur die ersten 10. Nach „Hinzufügen“ bleibt
+    man im Eingabefeld und kann gleich das nächste Item eintippen (Esc: raus).
+  * Raid-Setup, Rotation: Nach jedem Boss-Kill flüstert NexLoot (beim Raidleiter) alle an, die laut Rotation beim nächsten
+    Boss wechseln - „Du bist raus“ bzw. „Du kommst rein“. Nächster Boss = der erste noch nicht getötete in der Reihenfolge der
+    Rotation. Erst nach dem Kampf. Schalter „Wechsel anflüstern“ auf der Seite „Raid-Setup“ (an/aus).
+  * Loot: Items, die beim Aufheben gebunden werden, sehen nur noch die Spieler, die beim Kill im Raid und in der Instanz waren -
+    nur denen kann man sie handeln. Wer erst danach reingewechselt ist oder draußen stand, bekommt kein Fenster (im Chat steht
+    warum); seine Antwort zählt nicht und es wird nicht auf ihn gewartet. Ansehen kann er sie trotzdem: /nex, dann „Alle zeigen“
+    (nur zum Ansehen, ohne Antwort). Der Council sieht oben, wer nicht dabei war. Gilt für
+    Loot bis 10 Minuten nach einem Kill. BoE-Items sehen weiter alle. Alle brauchen 0.60.0 - mit älterer Version sieht man das
+    Fenster noch, die Antwort zählt aber nicht.
+  * Wunschliste, „Wer will was?“: Klick auf ein Item klappt es auf - jeder, der es will, in einer eigenen Zeile mit der ganzen
+    Notiz (vorher rechts abgeschnitten). Maus drüber zeigt dasselbe, Maus aufs Symbol das Item.
+  * Consumables: neuer Rum aus WoW Forever „Warmed Rumsey Rum with Cream“ - zählt wie die anderen Rums im Platz „Rum“
+    (nur einer wirkt). Den Buff liest NexLoot aus dem Item selbst.
+  * Bedarf melden: Steht das Item auf deiner Wunschliste, siehst du es jetzt deutlich - oben rechts „Auf deiner Wunschliste“
+    (mit deiner Notiz, z. B. „Wunschliste: +50 DPS“), dazu ein blauer Balken und Rand an der Zeile. Dann einfach BiS oder
+    Upgrade drücken.
+  * Raid-Setup, Rotation: In der Liste steht je Boss jetzt auch, wer reinkommt („rein:“ = wer beim Boss davor raus war,
+    beim ersten Boss: von der Ersatzbank) - oder „kein Wechsel“. Maus über einen Boss: wer reinkommt und wer neu rausgeht.
+  * Raid-Setup: Verteilt ein Offizier mit älterer NexLoot- oder Companion-Version die Setups (ohne Rotation), bleibt die
+    Rotation jetzt erhalten, wenn sich das Setup nicht geändert hat - und NexLoot fragt einmal nach, ob ein anderer Offizier
+    den Stand mit Rotation hat. Vorher konnte die Rotation dadurch bei allen verschwinden.
+
+0.59.1
+  * Rotation: Bosse, die in der Webapp von Hand eingetragen sind, werden auch mit kurzem Namen als getötet erkannt
+    ("Bandalar" = "Bandalar, Summit Guardian", "Battalion" = "Time-Lost Battalion"). Die Webapp 0.57.1 gibt solchen Bossen
+    beim Speichern die ID des Bosses im Spiel - dann klappt es in jeder Sprache.
+
+0.59.0
+  * Raid-Setup: Rotation je Boss. Offiziere legen in der Webapp (Raid-Setup -> "Rotation je Boss") fest, wer bei welchem Boss
+    raus ist. Im Spiel: /nex -> "Raid-Setup" -> Knopf "Rotation (x Bosse)" zeigt eine Liste - je Boss wer raus ist (in
+    Klassenfarbe) und wie viele drin sind. Maus über einen Boss: wer drin ist. Heute getötete Bosse sind abgehakt, der
+    nächste ist markiert. In der Zeile "Du:" steht deine Rotation ("raus bei Lucifron, Magmadar"); ändert sie sich, gibt es
+    einen Hinweis im Chat. Kommt über die Companion-App 1.20.0 ins Spiel und wird wie die Setups in der Gilde verteilt
+    (ältere NexLoot-Versionen zeigen die Setups weiter, nur ohne Rotation).
+
+0.58.2
+  * Bosskämpfe, Hinweis "lief im Kampf aus": War man beim Pull schon im Kampf (z. B. der Tank, oder wer vor dem Boss schon
+    zaubert), sind die Buffs für Addons geheim. Der Stand beim Pull stimmte (der letzte lesbare), aber der Kampf rechnete mit
+    dem geheimen, also leeren Stand weiter - dann stand bei allem "nach 0:00", obwohl es den ganzen Kampf drin war (zählte nicht
+    für die Quote, war aber falsch). Jetzt rechnet der Kampf mit dem Stand beim Pull weiter, bis zur bekannten Restzeit.
+  * Fragt ein Offizier im Kampf den Stand ab, meldet NexLoot den letzten lesbaren Stand (nicht den geheimen, leeren).
+
+0.58.1
+  * Waffe: In WoW Forever trägt eine Waffe Stein oder Öl und dazu Gift, Feuerstein, Zauberstein oder eine Rolle. Seit dem
+    Patch vom 03.11. meldete das Spiel NexLoot davon nur eins je Waffe - beim Schurken oft das Gift, dann stand der Stein als
+    "fehlt" (im Bereitschaftscheck, bei /nex check und in den Bosskämpfen). Jetzt liest NexLoot alle Verzauberungen jeder
+    Hand (so wie das Spiel sie oben bei den Buffs zeigt): Stein/Öl und Gift & Co. werden getrennt gemeldet und ausgewertet.
+    /nex cons debug zeigt je Hand alles, was drauf ist. Damit es auch in den Bosskämpfen stimmt, brauchen die Spieler (vor
+    allem Schurken und Hexenmeister) und die Offiziere 0.58.1.
+  * Essen: Jedes Essen mit "Satt" zählt wieder - egal welches. Steht in der Pflichtliste ein bestimmtes Essen, ist es nur
+    noch der Vorschlag (Bereitschaftscheck: "Essen"; hast du es nicht dabei, schlägt NexLoot ein anderes vor).
+
+0.58.0
+  * Consumables -> Bosskämpfe werden nur noch aufgezeichnet, wenn NexLoot im Raid verwendet wird: ein Offizier (oder der
+    Gildenmeister) hat die Raid-Frage "NexLoot für diesen Raid verwenden?" mit Ja beantwortet (oder Auto-Loot war schon an).
+    Bei Nein, ohne Offizier mit NexLoot und in fremden Raids wird nichts erfasst. Wird NexLoot später eingeschaltet
+    (/nex loot fragen), zählt es ab dem nächsten Pull. Die eigenen Hinweise (/nex check, Erinnerung, Bereitschaftscheck)
+    laufen weiter wie bisher. Im Fenster steht oben rechts "Aufzeichnung: an/aus".
+  * Fenster "Consumables" -> "Bosskämpfe": Raidabend und Boss aus einer Liste (statt der Pfeile). Alle Pulls stehen
+    nebeneinander (je mehr, desto schmaler; nur wenn es zu viele sind, wird geblättert). Ein Boss gewählt: über jedem Pull
+    Uhrzeit und Kill/Wipe, "Boss in den Raid-Chat". Die Spalte "Was fehlte" ist weg - steht im Tooltip des Namens ("Am
+    häufigsten gefehlt").
+  * Spec je Bosskampf: jeder schickt mit, mit welcher Spec er gepullt hat; ausgewertet wird mit der Pflichtliste dieser Spec
+    (vorher: mit der Spec, die er gerade hat). Unter dem Namen steht die Spec aus den Kämpfen, bei einem Wechsel z. B.
+    "Schatten -> Disziplin". Für ältere Abende: Rechtsklick auf einen Spieler -> Spec für die gezeigten Kämpfe festlegen.
+  * Totenkopf: beim Pull tot - zählt nicht. Pulls unter 20 Sekunden zählen nicht (Schalter "Unter 20 s ausblenden", Klick:
+    an/aus; gilt auch für den Raid-Chat).
+  * Lücken behoben: Wer bei einem Wipe früh gestorben ist und freigelassen hat, landete manchmal in einer eigenen Spalte ohne
+    Dauer. Jetzt ordnen die Offiziere nach dem Zeitpunkt des Pulls zu, und wer freilässt oder das Gebiet wechselt, meldet
+    seinen Kampf sofort. Schon geteilte Pulls älterer Abende werden zusammengelegt (einmal nach dem Login).
+
+0.57.1
+  * /nex check als Leiste: Pflicht-Cons nur noch mit gelbem Rand ums Symbol - vorher lag eine goldene Fläche hinter allen
+    Pflicht-Symbolen (bei grauen Symbolen sah das ganze Feld gelb aus). Unten weniger leerer Rand; die Restzeit des
+    Bereitschaftschecks steht dafür oben in der Kopfzeile (links neben "Liste").
+
+0.57.0
+  * Consumables: Statt der Uptime zählt jetzt jeder Bosskampf - jeder Pull, Kill oder Wipe. "Nicht voll" heißt: beim Pull
+    fehlte ein Pflicht-Buff aus der Pflichtliste des Spielers (Klasse und Spec). Was im Kampf ausläuft, steht nur als Hinweis
+    dabei (oranger Punkt) und zählt nicht; wer beim Pull tot war, zählt auch nicht. Fenster "Consumables" (/nex cons) ->
+    "Bosskämpfe": je Spieler "nicht voll 2 / 10", ein Feld je Pull (nach Boss gruppiert, Kill/Wipe und Uhrzeit), "Was fehlte";
+    Maus auf ein Feld: was genau gefehlt hat, Klick: anflüstern; "Abend in den Raid-Chat". In der Ansicht "Jetzt" steht statt
+    der Uptime, wie viele Bosskämpfe heute nicht voll waren. Dafür schickt jeder nach dem Kampf, was beim Pull drin war
+    (braucht 0.57.0 beim Spieler - bei älteren Versionen zählt ungefähr, was im ganzen Kampf fehlte). Die Offiziere bringen
+    die Bosskämpfe über die Companion-App (ab 1.19.0) in die Webapp (Reiter "Consumables").
+  * /nex check (und das Fenster beim Bereitschaftscheck): zeigt jetzt auch die optionalen Cons der Pflichtliste, die fehlen oder
+    bald ablaufen - unter den Pflicht-Cons und schwächer. Die Pflicht-Cons sind hervorgehoben (goldener Rahmen, "PFLICHT"),
+    denn nur sie zählen in der Bosskampf-Liste. Beim Bereitschaftscheck geht das Fenster weiter nur auf, wenn Pflicht fehlt.
+  * Berufe: Rezepte im falschen Beruf (z. B. Schneiderei unter Alchemie). WoW Forever gibt beim Wechsel des Berufsfensters
+    manchmal die Rezepte des vorher offenen Berufs mit. NexLoot fragt jetzt das Spiel, zu welchem Beruf ein Rezept gehört, und
+    räumt schon gespeicherte doppelte Rezepte auf (beim Login und beim Empfangen).
+
+0.56.18
+  * WICHTIG - Loot Council: Die Stimmen ("Stimme") kamen seit 0.56.2 nicht an. Der Vorrat der Consumables benutzte
+    denselben Nachrichtennamen ("CV") wie die Stimme des Council und hat die Stimmen geschluckt. Jetzt getrennt: der
+    Vorrat heißt "CB"; Stimmen von Spielern mit älterer Version kommen trotzdem an, sobald der Host 0.56.18 hat.
+    Bitte alle aktualisieren (wer noch älter ist, sieht seine eigene Stimme nicht und schickt seinen Vorrat nicht an
+    Spieler mit 0.56.18).
+  * Handeln: Wurden zwei (oder mehr) gewonnene Items in einem Handel übergeben, blieb eins in den offenen Übergaben
+    stehen (das Spiel leert das Handelsfenster Platz für Platz). Jetzt gehen alle raus.
+  * Abstimmungsfenster: Jeder sieht nur die Items, die er tragen oder benutzen kann. Ob ja, entscheidet das Spiel selbst
+    (rote Schrift im Tooltip: Rüstungs- oder Waffenart, "Klassen: ...", Beruf ...) - so gelten genau die Regeln von
+    WoW Forever (z. B. Schurken mit Äxten). Für die anderen automatisch "Passen" mit der Notiz "kann ich nicht tragen",
+    damit niemand darauf warten muss. Ist nichts dabei, geht das Fenster gar nicht erst auf. "Alle zeigen" blendet sie
+    trotzdem ein; die Antwort kann man ändern, solange abgestimmt wird.
+  * Set-Tokens: NexLoot weiß jetzt, zu welchem Platz ein Token gehört (WoW Forever Tier 1 "Corrupted ... of the
+    Harbinger / Sentinel / Warden": Helm, Schultern, Brust, Handschuhe, Beine, Stiefel; spätere Tokens erkennt es am
+    Namen, deutsch und englisch). Wer für einen Token stimmt, schickt mit, was er auf diesem Platz trägt - im Loot
+    Council steht es wie bei normalen Items unter "trägt:" (braucht 0.56.18 beim Spieler). In der Wunschliste steht
+    beim Token der Platz.
+  * Wer Items bekommen hat, zählt nur noch mit BiS und Upgrade (nicht Offspec, Transmog, von Hand, automatisch, zum
+    Entzaubern): Spalte LOOT im Loot Council und ihr Tooltip, Datenbank -> Spieler (4 Wochen, Gesamt, zuletzt bekommen),
+    Übersicht ("Zuletzt vergeben", "Seit 4 Wochen ohne Item"). Die Historie zeigt standardmäßig auch nur BiS und
+    Upgrade - die Auswahl daneben ("Alles", "Nur Items" ...) zeigt den Rest.
+  * Einzelne Session löschen: Datenbank -> Sessions -> Rechtsklick auf die Session -> "Session löschen ..." (mit dem
+    Wipe-Passwort und einer Rückfrage, Gildenmeister und Offiziere). Gelöscht wird sie bei allen - im Addon, über die Companion-App auch
+    in der Webapp - samt der Items, die dort vergeben wurden. Rechtsklick -> "Wieder öffnen ..." geht dort auch.
+  * Nachträglich umverteilen: In einer wieder geöffneten Session Rechtsklick auf einen Spieler -> "Stattdessen an ..."
+    bzw. "Stattdessen zum Entzaubern an ..." - ohne vorher die Antwort des Gewinners zu ändern.
+  * Neue Stufe "Extra DMG" (zwischen Upgrade und Offspec) - an- und ausschaltbar für alle: Optionen -> Loot-Auswahl
+    (Schalter an/aus, dann Speichern) oder /nex extradmg an|aus (wer "Berechtigungen ändern" darf). Zählt nicht als
+    "bekommen" (wie Offspec). Den Knopf sehen alle mit 0.56.18; Host und Council brauchen 0.56.18, sonst kommt die
+    Antwort bei ihnen nicht an.
+  * Zeit zum Antworten einstellbar: Loot-Einstellungen ("Zeit zum Antworten": 30 Sek. bis 5 Min. oder ohne Limit) oder
+    /nex zeit 120 (/nex zeit 3 min, /nex zeit aus). Gilt für Sessions, die du leitest, ab dem nächsten Item; der Host
+    schickt sie mit (ältere Versionen zeigen weiter 90 Sek., entscheidend ist der Host).
+  * Zeit anhalten / weiterlaufen lassen: Knopf "Zeit anhalten" (dann "Weiter") im Abstimmungsfenster und auf der Seite
+    "Loot Council", oder /nex pause und /nex weiter. Für den Host der Session und den Raidleiter (Krone). Gilt bei allen
+    im Raid mit 0.56.18, alle lesen es im Chat. Ein neues Item während der Pause bekommt die volle Zeit und bleibt
+    angehalten; nach /reload bleibt es angehalten.
+  * Bereitschaftscheck-Leiste: alle Spalten gleich breit und noch enger (46 statt mind. 52). Ein langes Wort wird an einer
+    Silbengrenze getrennt ("Angriffs-" / "kraft", "Beweg-" / "lichkeit") statt die Spalte breiter zu machen.
+  * Einteilungen (/nex note) größer: 580 statt 440 breit, mind. 320 hoch. "Notiz bearbeiten" und "Als Text kopieren"
+    ebenfalls größer (640 x 460, mehr Platz zum Schreiben).
+
+0.56.17
+  * Bereitschaftscheck-Fenster: Rechtsklick auf ein Symbol (Leiste) oder eine Zeile (Liste) - dort wählst du, welches
+    Item der Pflichtliste dein Standard ist (z. B. Destillierte Weisheit statt Titanen). Das bietet dir das Fenster dann
+    zuerst an, wenn du es dabei hast; sonst wie bisher das erste der Liste, das du dabei hast. "Automatisch" = wie bisher.
+    Gilt je Klasse und Spec, nur für dich. Linksklick nimmt das Item wie bisher.
+  * Leiste: die Symbole stehen näher zusammen, die Namen darunter dürfen zwei Zeilen haben. Ein langes Wort
+    (z. B. "Beweglichkeit") bekommt eine etwas breitere Spalte, damit nichts abgeschnitten wird.
+  * Raidleiter-Schalter in der Pflichtliste: sagt jetzt im Chat, was er bewirkt (z. B. "gilt, sobald du Raidleiter bist").
+    Er gilt nur für den Raidleiter (Krone), nicht für Assistenten.
+
+0.56.16
+  * Knopf "Consumables-Check" oben im NexLoot-Fenster - für alle, auch normale Mitglieder: öffnet das Fenster von
+    /nex check (was dir laut Pflichtliste fehlt, ein Klick nimmt das Item).
+  * Bereitschaftscheck-Fenster: Bei Steinen und Ölen stand ein Kästchen vor "Haupthand" (WoW kennt das Pfeil-Zeichen
+    nicht) - jetzt "·". Fahr mit der Maus über eine Zeile: "Auch in der Tasche: ..." zeigt die anderen Items der
+    Pflichtliste, die du dabei hast. Genommen wird weiter das erste der Liste, das du dabei hast.
+  * /nex cons debug: "->" statt des Pfeils.
+
+0.56.15
+  * Raidleiter: Consumables-Hinweise für den ganzen Raid aus. In der Pflichtliste unter "Erinnerungen" ("Hinweise für alle
+    im Raid") oder mit /nex cons raid aus (an = wieder an). Dann bekommt niemand im Raid die Erinnerung oder das Fenster beim
+    Bereitschaftscheck - solange du Raidleiter bist. /nex check von Hand geht weiter, und jeder meldet weiter seinen Stand
+    (deine Übersicht bleibt). Wirkt bei allen mit NexLoot ab 0.56.15; wer dazukommt oder /reload macht, bekommt es mit.
+    In den Optionen steht dann bei "Consumables - nur für dich", wer die Hinweise ausgeschaltet hat.
+
+0.56.14
+  * Pflichtliste: Essen, Waffe und Nebenhand festlegen. Ein Item mit "in: Waffe" (oder automatisch) dazu - dann zählen dort
+    nur noch die Items in der Zeile, z. B. nur Elementarer Wetzstein (was vorher als Beispiel dort stand, bleibt dabei und
+    kann mit Rechtsklick wieder raus). Rechtsklick nimmt ein Item heraus; ist keins mehr da, zählt wieder jedes.
+  * Webapp 0.53.3 kann dasselbe. Ältere NexLoot-Versionen zählen festgelegtes Essen und Waffen schon richtig.
+
+0.56.13
+  * Pflichtliste: jede Kategorie umbenennen (Klick auf den Namen) - auch die aus der Vorlage, z. B. "Mungo" statt
+    "Elixier: Kritische Treffer". Leer lassen = wieder der Name aus der Vorlage.
+  * Items ganz aus einer Kategorie nehmen (Rechtsklick auf das Symbol) - auch aus den Kategorien der Vorlage. Nicht bei
+    Essen, Waffe und Nebenhand (dort zählt jedes). Eins muss zählen - sonst den Platz mit x entfernen.
+  * Steine und Öle dürfen in eigene Kategorien (und in Elixiere/Extras), z. B. Feuerstein oder Zauberstein für
+    Hexenmeister - in WoW Forever wirken sie zusätzlich zum Zauberöl. Gezählt, wenn der Stein auf einer der Waffen ist
+    (oder sein Buff da ist); im Bereitschaftscheck-Fenster kommt er mit einem Klick auf die Haupthand.
+  * Webapp 0.53.2 kann dasselbe. Ältere NexLoot-Versionen zeigen umbenannte Kategorien schon mit dem neuen Namen.
+  * Raid-Setup: "Segen des Lichts" ist weg (gibt es in WoW Forever nicht mehr). Staubwolke (Begleiter Weitschreiter) steht
+    jetzt bei Feenfeuer / Fluch der Tollkühnheit - sie stapelt nicht damit. Zuteilungen für die Staubwolke gelten dort weiter.
+
+0.56.12
+  * Bereitschaftscheck-Fenster: Klickst du "Bereit", geht es zu - auch wenn noch etwas fehlt. Hast du den
+    Bereitschaftscheck selbst gestartet (dann fragt WoW dich nicht), geht es zu, wenn er vorbei ist. Bei "Nicht bereit"
+    bleibt es offen, damit du noch etwas nehmen kannst.
+  * Die Leiste hat keine Legende mehr (rot/orange/grau) - sie ist dadurch kleiner.
+
+0.56.11
+  * Pflichtliste aus der Webapp: Offiziere stellen sie jetzt auch in der Webapp ein (Reiter "Pflichtliste", Webapp 0.53).
+    Die Companion-App eines Offiziers (ab 1.16) bringt neuere Specs ins Spiel; NexLoot übernimmt sie beim nächsten
+    /reload oder Login ("Pflichtliste aus der Webapp übernommen: ...") und schickt sie wie jede Änderung an Gruppe und
+    Gilde. Änderungen im Spiel bringt die Companion-App in die Webapp. Je Spec gilt die neueste.
+
+0.56.10
+  * Bereitschaftscheck: statt des Textes in der Mitte des Bildschirms ein Fenster mit dem, was dir laut Pflichtliste fehlt
+    oder bald abläuft (die Zeile im Chat bleibt). Ein Klick nimmt das Item aus deinen Taschen - Steine und Öle gleich auf
+    die richtige Hand, Jujus auf dich. Zwei Ansichten, ein Knopf oben im Fenster wechselt (bleibt so eingestellt):
+    Liste (Name, Item, Anzahl, Knopf "Nehmen" / "Essen" / "Erneuern") oder Leiste (nur die Symbole, Details beim
+    Drüberfahren). Verschieben: an der Titelzeile ziehen (je Ansicht gemerkt).
+  * Welches Item: das erste der Pflichtliste, das du dabei hast; Wetzstein nur für Klingen, Gewichtsstein nur für
+    stumpfe Waffen; nichts, das mit einem Buff, den du schon hast, nicht stapelt (steht dann grau da, mit dem Grund).
+    Fehlt etwas, das du nicht dabei hast, steht es grau unter "Nicht in der Tasche".
+  * Ein Klick = ein Item, danach ist der Knopf kurz gesperrt (Essen 12 s: sitzen bleiben), damit nichts doppelt
+    verbraucht wird.
+  * Im Kampf gesperrt (Regel von Blizzard): das Fenster schließt sich, sobald ein Kampf beginnt; kommt der
+    Bereitschaftscheck im Kampf, gibt es wie bisher den Text in der Mitte.
+  * Ist alles drin, schließt es sich nach 3 s von selbst; endet der Bereitschaftscheck und gibt es nichts mehr zu klicken,
+    auch. Von Hand jederzeit: /nex check (auch außerhalb des Raids - zum Ausprobieren).
+  * Die Erinnerung während des Raids bleibt ein kurzer Text.
+
+0.56.9
+  * Pflichtliste für alle: Stellt ein Offizier sie ein, geht jede geänderte Spec von selbst an die Gruppe und die Gilde
+    (4 s nach der letzten Änderung). Alle mit NexLoot übernehmen sie, wenn sie neuer ist als ihre - je Spec, mit der Zeit
+    des Servers; auch die anderen Offiziere. Angenommen wird nur von Offizieren. Damit gelten Erinnerung und
+    Bereitschaftscheck (0.56.8) bei jedem nach der Liste der Offiziere.
+  * Offiziere schicken die Liste außerdem, wenn sie in einen Raid kommen oder jemand Neues dazukommt (höchstens jede
+    Minute; was ein anderer Offizier seitdem schon geschickt hat, nicht doppelt), und einmal nach dem Einloggen an die Gilde.
+  * Knopf "An alle senden" (Pflichtliste, nur Offiziere): die ganze eigene Liste wird die von allen - auch für Specs, die
+    bei dir die Vorlage haben.
+  * Sichtbar, wer die Liste eingestellt hat: in der Pflichtliste ("Geändert von ...") und in den Optionen bei
+    "Consumables - nur für dich".
+
+0.56.8
+  * Optionen, neuer Abschnitt "Consumables - nur für dich" (für alle, nicht nur Offiziere):
+    - Erinnerung im Raid (an/aus, Minuten einstellbar): läuft ein eigener Pflicht-Buff (Fläschchen, Elixier, Essen, Waffe)
+      bald ab oder fehlt er, nachdem er drin war (z. B. nach dem Tod), kommt ein Hinweis in der Mitte des Bildschirms und im
+      Chat - nur in der Schlachtzug-Instanz, außerhalb des Kampfes, je Buff einmal.
+    - Beim Bereitschaftscheck (an/aus): zeigt dir, was fehlt oder bald abläuft.
+    Beides ist an. Grundlage ist die Pflichtliste auf deinem PC (bei Mitgliedern die Vorlage aus wowsims Forever). Die
+    Minuten sind dieselben wie "Läuft bald ab" in der Pflichtliste.
+
+0.56.7
+  * Pflichtliste: Plätze per Ziehen verschieben - eine Zeile (am Namen oder daneben) packen und hoch oder runter ziehen,
+    das Ziel ist gold umrahmt; am oberen und unteren Rand blättert die Liste weiter. Die Reihenfolge gilt auch im Fenster
+    Consumables (dort stehen Pflicht-Plätze weiter vorne).
+
+0.56.6
+  * WoW Forever: Einige Spielfunktionen gibt es dort nur noch als Altlast (nur mit der Einstellung
+    "loadDeprecationFallbacks"). NexLoot nimmt jetzt die neuen:
+    - Shift-Klick auf ein Item fuellt wieder die NexLoot-Felder (Pflichtliste, Wunschliste, Loot-Regeln).
+    - "Fehlende in den Raid-Chat" und "Aufgaben in den Raid-Chat" gaben einen Fehler - geht wieder.
+    - Consumables: Öl, Stein und Gift auf der Waffe werden erkannt (vorher stand die Waffe bei allen als "fehlt").
+    - Talente werden gelesen (Rolle aus dem Spec, Profil der Pflichtliste, "geskillt?" in der Raid-Planung).
+    - Anflüstern und "Link in den Chat" bei Berufen und Ausrüstung.
+  * Pflichtliste: Nach "Dazu" steht im Chat, wo das Item gelandet ist (oder warum nicht), der Platz leuchtet kurz auf.
+    Neu: Auswahl "in" - automatisch (nach Art des Items) oder eine Kategorie der Spec. Eigene Kategorien (z. B.
+    "Beweglichkeit"): anlegen ("+ Eigene Kategorie" oder in der Auswahl), Name anklicken zum Umbenennen, Rechtsklick auf ein
+    Item nimmt es heraus. Ein Elixier, dessen Gruppe schon als Extra in der Liste steht (z. B. Elixier der Riesen bei Juju
+    Power), kommt dorthin statt in einen zweiten Platz. Ein neuer Platz bekommt die Elixiere mit zwei Werten dazu (Elixier
+    der großen Beweglichkeit: auch der Mungo zählt dort - die beiden stapeln nicht).
+  * Raid-Planung: Dunkle Inspiration (Schattenpriester, Willenskraft für die eigene Gruppe) als Buff, mit "geskillt?".
+  * Daten löschen (Wipe): ohne "Coins" - die gibt es seit 0.50 nicht mehr. Damit fällt auch das Coins-Protokoll weg (war nur
+    für "1 Tag zurücksetzen" der Coins).
+  * Englischer Client: Die Fenstertitel der Pflichtliste und der Einteilungen waren noch deutsch.
+
+0.56.5
+  * Consumables: Hält das Spiel im Bosskampf die Werte der Waffe geheim (Öl, Stein, Gift), zählt NexLoot sie wie die
+    Buffs mit dem letzten lesbaren Stand weiter - vorher stand die Waffe dann als "fehlt" in der Uptime. Nach dem Tod
+    bleiben Fläschchen und Waffe.
+  * Fenster Consumables: Extras in der Zeile wie die Elixiere - Pflicht zuerst, sonst in der Reihenfolge der Liste.
+  * Pflichtliste: "Läuft bald ab" und "Vorrat knapp" speichern gleich (Enter oder woanders hinklicken) und das Fenster
+    Consumables zeigt es sofort.
+  * Aufgeräumt: Reste der Nex-Coins (seit 0.50 ohne Funktion: Fenster "Coins verteilen" und "Coins ändern", Verfall im
+    Spiel, "erst ab x Coins"), doppelte Funktionen und nicht mehr benutzte englische Texte entfernt. Escape verlässt
+    jedes Eingabefeld (vorher in jedem Feld einzeln eingestellt).
+
+0.56.4
+  * Consumables-Pflichtliste: In jedem Platz stehen alle passenden Items - hell = zählt, grau = zählt nicht. Ein Klick
+    aufs Symbol nimmt es raus oder wieder rein, Shift-Klick: nur noch dieses. So zählen z. B. nur die besten Elixiere,
+    die schlechteren nicht mehr. Beim Fläschchen genauso (sind alle hell, zählt jedes). Essen und Waffe: jedes zählt.
+  * Neuer Knopf "Nur die besten": in jedem Platz der Spec zählt nur noch das beste Item (das erste - in der Vorlage das
+    von wowsims), bei Feuer-/Frostmacht das beste je Schule. Fläschchen, Essen und Waffe bleiben, wie sie sind.
+
+0.56.3
+  * Consumables-Pflichtliste: Rollen (Scrolls) haben eigene Plätze - "Rolle der Stärke" neben "Elixier: Stärke",
+    "Rolle des Schutzes" neben "Elixier: Rüstung" usw. Sie stapeln mit den Elixieren, also kann jetzt beides Pflicht
+    sein. Vorher stand beides in einem Platz ("eins davon reicht" - die Gruppen kommen so aus wowsims). Rollen-Plätze
+    sind in der Vorlage optional. Schon geänderte Pflichtlisten teilt NexLoot einmal auf: die Elixiere bleiben, wie sie
+    waren, die Rollen kommen als eigener Platz (optional) dahinter.
+  * Gruppen nach Wowhead korrigiert (WoW Forever, "Consumables & Elixirs Stacking Overview"; Basis bleibt wowsims):
+    Juju Power zählt zur Stärke (überschreibt Elixir of Greater Strength), Juju Might zur Angriffskraft (wie Winterfall
+    Firewater), Moorwurzel zum Waffenschaden - je ein Platz "eins davon reicht" statt einzeln. Elixiere mit zwei Werten
+    zählen für beide: Mungo auch Beweglichkeit, Grizzly auch Stärke, Phalanx auch Rüstung, Wicked Regeneration auch
+    Manaregeneration. Gespeicherte Listen passt NexLoot einmal an.
+  * Fenster Consumables: bei den Elixieren stehen die Pflicht-Plätze vorne.
+
+0.56.2
+  * Consumables: Vorrat in der Tasche. Jeder zählt seine eigenen Consumables (Fläschchen, Elixiere, Essen, Steine/Öle/
+    Gifte, Jujus, Tränke, Sprengstoff ...) und meldet sie dem Raid - bei Änderung (höchstens alle 30 s, nicht im
+    Kampf) und auf "Jetzt abfragen". In fremde Taschen schauen kann WoW nicht: Spieler ohne NexLoot 0.56.2 bleiben ohne
+    Zahl.
+  * Im Fenster Consumables steht die Zahl unten rechts im Symbol (wie die Stapel im Spiel): orange = knapp, rot = keins
+    mehr. Tränke und Sprengstoff: Zahl im Symbol = alle in der Tasche, daneben weiter "benutzt im letzten Boss".
+    Maus auf eine Zeile: Vorrat je Platz und alle Tränke & Co.
+  * Neu: Filter "Vorrat knapp (n)" und Knopf "Knappen Vorrat anflüstern" ("Dein Vorrat ist knapp: Fläschchen 1
+    (mind. 2) ..."). In der Pflichtliste unter Erinnerungen: ab wie vielen Stück es knapp ist, je Art (Standard:
+    Fläschchen 2, Elixier 3, Essen 5, Waffe 3, Extra 2; 0 = aus). Zählt nur für Pflicht-Plätze.
+  * /nex cons zeigt auch dir selbst, wie viele du von jedem Platz dabeihast.
+
+0.56.1
+  * Die Rolle im Raid (Tank, Heiler, Schaden) kommt aus dem Spec: Talentbaum mit den meisten Punkten, reine
+    Schadensklassen immer Schaden. Einstellen kann man sie nicht mehr - Optionen und /nex rolle zeigen nur noch,
+    was NexLoot liest. Früher eingestellte Rollen sind weg (z. B. ein Magier-Twink stand als Heiler da, weil am
+    Main "Heiler" gewählt war). Wilder Kampf (Bär oder Katze steht nicht in den Talenten) und Charaktere ohne
+    Talente: die Rolle aus dem Raid-Setup der Webapp, sonst keine.
+  * Auch die Rollen der anderen rechnet NexLoot aus deren Talenten nach (ältere Versionen schicken noch die
+    gewählte Rolle) - Mitgliederliste, Raid-Setup, Consumables und Webapp zeigen so überall dasselbe.
+
+0.56.0
+  * Neu: Einteilungen (/nex note, Knopf "Einteilungen" auf der Seite Raid-Setup) - ein Fenster wie eine MRT-Notiz:
+    alle Zuteilungen aus dem Raid-Setup (Segen, Totems, Flüche, Seelenstein, Furchtzauberschutz ...), oben deine
+    eigenen Aufgaben, unten eine Notiz des Raidleiters (Taktik). "Allen zeigen" (Raidleiter, Assistenten, Offiziere)
+    schickt genau diesen Stand an alle im Raid - bei allen mit NexLoot geht das Fenster auf. Wer später kommt oder
+    /reload macht, bekommt ihn automatisch. "Als Text kopieren" für MRT oder Discord.
+  * Neu: Consumables (/nex cons, Knopf "Consumables" auf der Seite Raid-Setup). Jeder Client prüft seine eigenen
+    Buffs - Fläschchen, Elixiere, Essen, Waffe (Stein/Öl/Gift), Extras wie Jujus, Zanza, Rum - und meldet sie im
+    Raid. Offiziere und die Raidleitung sehen alle in einer Tabelle: drin / läuft bald ab / fehlt, Restzeit,
+    benutzte Tränke und Sprengstoff im letzten Bosskampf, Uptime. Spieler ohne NexLoot: nur die sichtbaren Buffs.
+  * Uptime: nur die Zeit im Bosskampf, in der man lebt - je Boss und für die ganze Session (Raidabend), gespeichert
+    (die letzten 8 Sessions, Ansicht "Session").
+  * Pflichtliste je Klasse und Spec (18 Profile). Vorlage: die Consumables je Spec aus wowsims Forever (MIT-Lizenz,
+    LICENSE-wowsims.txt), z. B. Elixir of Holy Power für Schutz- und Vergeltungs-Paladine. Offiziere schalten Plätze
+    auf Pflicht/optional, fügen Items dazu (Link oder ID) und setzen zurück. Die Spec erkennt NexLoot an der Rolle
+    im Raid-Setup bzw. den Talenten (/nex cons spec ... von Hand).
+  * "Fehlende anflüstern", "Fehlende in den Raid-Chat"; auf Wunsch flüstert der Raidleiter beim Bereitschaftscheck.
+  * /nex cons debug zeigt die eigenen Buffs mit Zauber-ID und was NexLoot davon erkennt (zum Testen im Spiel).
+
+0.55.0
+  * Die Loot-Einstellungen (Auto-Loot, Plündermeister, Schwelle, Entzauberer, Item-Regeln) gelten nur noch nach "Ja"
+    bei der Raid-Frage - Raidleiter oder Plündermeister beim Betreten eines Raids. Vorher wird nichts umgestellt.
+    Nach der Gruppe ist wieder alles aus. War Auto-Loot von früher noch an, ist es beim nächsten Einloggen aus.
+  * Optionen: Auto-Loot, Entzauberer und "Kein Interesse gleich entzaubern" sind raus - dort nur noch der Knopf
+    "Loot-Einstellungen ..." (dasselbe Fenster wie /nex loot).
+  * Fenster Loot-Einstellungen: oben "NexLoot: an" (Klick = für diesen Raid aus, wieder Gruppenplündern) bzw.
+    "NexLoot: aus" (Klick = die Raid-Frage zeigen). Der Schalter "Beim Betreten eines Raids fragen" ist weg - gefragt
+    wird immer.
+  * /nex loot an zeigt jetzt die Raid-Frage (wie /nex loot fragen), /nex loot aus schaltet für diesen Raid aus.
+
+0.54.2
+  * "Bedarf melden": Die Wahl (BiS, Upgrade, Offspec ...) steht sofort da. Vorher erst, wenn die eigene Nachricht über
+    den Server zurück war - mit WoWs Drossel für Addon-Nachrichten teils Sekunden später. Bis sie angekommen ist,
+    steht "(wird gesendet ...)" dahinter. Klickt man schnell um, geht nur die letzte Wahl raus.
+  * Während abgestimmt wird, wartet der Datenabgleich (Gilde, Wunschlisten, Berufe ...), damit die Antworten frei
+    durchgehen.
+  * Auto-Loot ausschalten stellt als Gruppenleiter wieder auf Gruppenplündern (Schwelle Grün) - wenn du
+    Plündermeister bist. Hat der Gruppenleiter jemand anderen zum Plündermeister gemacht, bleibt das.
+  * Fenster "Gedroppt" nur noch, wenn ein Plündermeister eingestellt ist (dann beim Plündermeister bzw. Raidleiter)
+    oder du gerade eine Session leitest. Bei Gruppenplündern kommt es nicht mehr.
+
+0.54.1
+  * Fenster "Gedroppt" (Loot-Tracker): Knopf zum Minimieren oben rechts. Dann steht nur noch die Titelleiste mit der
+    Anzahl da, z. B. "NexLoot - Gedroppt (3)"; neue Items zählen mit, klappen das Fenster aber nicht wieder auf.
+    "+" klappt es auf (oder /nex drops). Es bleibt minimiert, auch nach /reload, bis du es aufklappst.
+  * Raid-Loot in den Taschen hervorgehoben: goldener Rahmen = gewonnen, liegt noch bei dir (Übergabe offen; im Tooltip
+    für wen und wie lange noch handelbar), blauer Rahmen = noch zu verteilen (in der laufenden Session noch nicht
+    vergeben, oder im Raid gelootet und noch nicht verteilt - ab der Qualität des Loot-Trackers, 6 Stunden lang, nur
+    für Offiziere). In den Taschen von WoW; mit Taschen-Addons wie Bagnon steht es nur im Tooltip.
+
+0.54.0
+  * Raid-Setup: Spieler per Ziehen und Ablegen umstellen. Auf einen Spieler ziehen = tauschen, in eine Gruppe mit
+    freiem Platz = verschieben, auf die Ersatzbank = raus aus der Gruppe; Namen von der Ersatzbank lassen sich in eine
+    Gruppe ziehen. "Gruppen einteilen" und "Alle einladen" nehmen dann deine Aufstellung.
+  * Das gilt nur bei dir - Webapp, Discord und die anderen sehen weiter das veröffentlichte Setup. Oben steht "von dir
+    umgestellt", "Zurücksetzen" (unten) holt das veröffentlichte Setup zurück. Wird das Setup in der Webapp neu
+    veröffentlicht, gelten deine Änderungen nicht mehr (Hinweis im Chat).
+  * Umstellen dürfen Offiziere, die Raidleitung und im Raid der Raidleiter und seine Assistenten.
+  * /nex loot warum: sagt, warum NexLoot beim Betreten eines Raids (nicht) fragt - Ort, Schlachtzug oder 5er-Gruppe,
+    Rechte, Raidleiter, Auto-Loot, schon beantwortet.
+
+0.53.1
+  * "Aufgaben ansagen" (Raid-Setup, /nex setup ansagen): Jede Zuteilung steht jetzt in einer eigenen Zeile im
+    Raid-Chat, z. B. "Schlachtruf: Name", darunter "Windzorn: Name" - statt alles hintereinander. Die Zeilen kommen
+    kurz nacheinander (etwa 4 pro Sekunde). Ein neuer Klick bricht eine laufende Ansage ab.
+
+0.53.0
+  * Raid-Frage: Betrittst du als Gildenmeister oder Offizier mit deinem Schlachtzug einen Raid (die Instanz - auch
+    einen Dungeon, in den ein Schlachtzug darf, z. B. UBRS), fragt NexLoot einmal: "NexLoot für diesen Raid verwenden?" Ja: Auto-Loot an, und als Raidleiter wirst du
+    Plündermeister, die Schwelle wie in deinen Loot-Einstellungen. Nein: Es bleibt alles, wie es ist - in diesem Raid
+    meldet sich dann auch der Loot-Tracker nicht.
+  * Gefragt wird der Raidleiter. Wen er zum Plündermeister macht, der wird auch gefragt. Führt jemand ohne
+    Offiziersrechte einen Gildenraid, fragt NexLoot die Offiziere im Raid - den Plündermeister muss dann er einstellen.
+  * Auto-Loot gilt damit pro Raid: Wer die Gruppe verlässt, hat Auto-Loot wieder aus, im nächsten Raid fragt NexLoot
+    wieder. Ist Auto-Loot beim Betreten schon an, fragt NexLoot nicht (Hinweis im Chat).
+  * Im Kampf wartet die Frage bis nach dem Kampf. Nach /reload oder einem Disconnect fragt NexLoot nicht noch einmal.
+  * Abschalten: Loot-Einstellungen, "Beim Betreten eines Raids fragen" - dann wie bisher (Auto-Loot bleibt, wie du es
+    einstellst). Zum Ausprobieren zeigt /nex loot fragen die Frage sofort.
+
+0.52.0
+  * /nex code 123456: Wer sich in der Webapp mit Discord anmeldet und „Das bin ich“ klickt, bekommt einen Code. Im
+    Spiel /nex code und der Code - damit ist bestätigt, dass der Charakter wirklich dir gehört. Der Code geht über
+    die Gilde an die Offiziere; wer die Companion-App hat, bringt ihn beim nächsten Abgleich in die Webapp (Companion-App
+    1.15). Ist gerade kein Offizier mit Companion-App online, sagt NexLoot das - dann später noch einmal oder ein
+    Offizier gibt dich in der Webapp frei.
+
+0.51.1
+  * Teilt der Host ein Item zu, das nicht in seiner Tasche liegt, meldet sich jetzt auch, wer es nur in der Tasche hat
+    (ab Grün, z. B. eine Lockbox von vorhin) - bis 0.51.0 nur mit Handelszeit oder frisch gelootet. Melden sich
+    mehrere, nimmt NexLoot den, der es nachweislich gelootet hat. Die Übergabe steht dann bei ihm.
+  * Eigenes Item in die laufende Session stellen kann jetzt jeder: Fenster offen, Alt-Klick aufs Item in der Tasche.
+    Ohne das Recht "Session leiten" bekommt der Host eine Abfrage ("Annehmen"). Das Item bleibt beim Spieler, der
+    Gewinner holt es bei ihm ab (automatisch im Handelsfenster).
+  * Hochladen-Abfrage nach dem Session-Ende: kam nach einem Addon-Update nicht (das Update ersetzt WebData.lua durch die
+    leere Datei). NexLoot merkt sich jetzt, dass auf dem PC die Companion-App läuft. Dazu ein Hinweis im Chat, und
+    klappt der Knopf nicht, eine einfache Abfrage (dann /reload mit Enter).
+
+0.51.0
+  * Wunschliste ohne Plätze (kein P1/P2/P3 mehr, keine Pfeile): Die Reihenfolge zählt nicht. Dafür hat jedes Item
+    eine Notiz (bis 30 Zeichen), z. B. "+50 DPS" - was es dir bringt. Sie geht über die Gilde an alle.
+  * Council-Fenster: Spalte "Wunsch" zeigt "ja" statt des Platzes. Die Notiz von der Wunschliste steht blau in der
+    zweiten Zeile (neben der gelben Notiz aus der Antwort), ausführlich im Tooltip.
+  * "Wer will was?" und der Item-Tooltip zeigen die Namen mit Notiz, z. B. "Wunschliste im Raid: Lyria (+50 DPS), Kael".
+  * Webapp: Die Notizen kommen mit dem nächsten Update der Datenbank und der Companion-App dorthin. Bis dahin bleiben
+    sie erhalten, auch wenn jemand seine Liste in der Webapp ändert.
+  * Loot-Tracker: Was im Raid droppt (Beute-Fenster des Plündermeisters bzw. Raidleiters, Loot der anderen im Chat),
+    erscheint ab der eingestellten Qualität in einem kleinen Fenster "Gedroppt". "Alle in die Session" (oder "+" je
+    Item) stellt es ein - ohne Session startet eine neue. Hat es ein anderer gelootet, handelt er es dann selbst.
+    /nex drops zeigt das Fenster wieder. An/aus und Qualität: Loot-Einstellungen.
+  * "Session beenden" fragt jetzt nach und zeigt, was noch nicht vergeben bzw. noch nicht übergeben ist - ab der
+    Qualität aus den Loot-Einstellungen (Standard: Episch; Grünes und Blaues geht oft auf die Gildenbank).
+
+0.50.1
+  * Übergaben: Gehandelte Items werden wieder abgehakt. Nach dem Handeln leert das Spiel das Handelsfenster, bevor
+    "Handel abgeschlossen" kommt - NexLoot hatte die Items dann schon vergessen und die Übergabe blieb offen. Jetzt
+    merkt es sich die Items beim Klick auf "Handeln" und sieht zur Sicherheit auch in den Taschen nach.
+  * Nachträglich zuteilen (alte oder fortgesetzte Session): Liegt das Item noch beim Plündermeister, kommt es für
+    den neuen Gewinner unter "Übergaben" - auch beim Umverteilen von Spieler X auf Spieler Y (die offene Übergabe
+    an X fällt dann weg).
+  * "Jetzt hochladen" nach dem Ende der Session lädt die Oberfläche wieder neu (sicherer Knopf mit /reload - direkt
+    aus dem Addon lässt WoW Forever das nicht zu). /nex hochladen zeigt denselben Knopf.
+  * "Antworten beenden": Fehlen noch Antworten, fragt NexLoot erst nach (mit Namen). Wer nicht antwortet, passt.
+  * Session beenden: Das Fenster bleibt offen, nur die Session ist zu.
+  * Die Prio-Liste heißt jetzt Wunschliste (englisch: Wishlist). /nex wishlist (auch /nex wunschliste, /nex prio).
+  * Council-Fenster aufgeräumt: In der zweiten Zeile stehen "heute schon 1 Item" und "neu" als kleine Marken ("+1",
+    "neu"), das getragene Item als Symbol (Maus drüber: Tooltip) und die Notiz. Ohne all das ist die Zeile niedriger.
+    Ausführlich steht alles im Tooltip der Zeile (auch "keine Wunschliste"). Spalte "Wunsch" statt "Prio".
+  * Liegt ein Item nicht beim Host, sondern bei dem, der es gelootet hat: Beim Zuteilen meldet sich dessen NexLoot und
+    die Übergabe steht bei ihm (auch automatisch im Handelsfenster). Der Gewinner erfährt, bei wem er es abholt.
+    Meldet sich niemand (z. B. liegt es noch in der Leiche), bleibt sie wie bisher beim Host.
+  * Knopf "Alte Session ..." heißt jetzt "Session wieder öffnen ..." (englisch: Reopen session ...).
+
+0.50.0
+  * NexLoot ist jetzt ein Loot Council - ohne Nex-Coins. Spieler melden Bedarf (BiS, Upgrade, Offspec, Transmog,
+    Passen, dazu eine Notiz), der Council stimmt ab, der Plündermeister teilt zu. Gewürfelt wird nicht mehr.
+  * Neues Recht "Loot Council" (Zahnrad -> Berechtigungen, Kasten "Loot Council"): wer abstimmen darf. Der Council
+    sieht die Antworten, getragene Items, Notizen, Prio-Listen, Loot der letzten 4 Wochen und wie oft jemand dabei
+    war. Eine Stimme pro Item, nochmal klicken nimmt sie zurück. Die Spieler sehen nur das Ergebnis.
+  * Seite "Loot Council" (vorher "Vergabe"): "An ... zuteilen" gibt das Item der Mehrheit, bei Gleichstand oder
+    ohne Stimmen entscheidet der Plündermeister per Rechtsklick. "Neu abstimmen" setzt die Stimmen zurück.
+    Ergebnis im Chat, in den Sessions und in der Historie: "Name (BiS, Council 3:1)" bzw. "(..., Plündermeister)".
+  * Ohne Session zeigt die Seite: wer heute im Council ist, die letzten Entscheidungen und wer seit 4 Wochen
+    nichts bekommen hat.
+  * Wollte niemand ein Item (alle passen), ist es gleich erledigt ("Kein Interesse" bzw. an den Entzauberer, wenn
+    das in den Loot-Einstellungen so steht).
+  * Datenbank: Reiter "Spieler" statt "Coins" - Items der letzten 4 Wochen, Anwesenheit, Items gesamt, zuletzt
+    bekommen. Wer bei einer Session dabei war, wird jetzt an alle verteilt (für "Dabei").
+  * Anwesenheit ("Dabei"): wer an dem Abend laut Raid-Setup auf der Ersatzbank stand, zählt als dabei (trägt der
+    Host beim Beenden der Session ein; ältere Abende mit "Coins für die Ersatzbank" zählen genauso). Neue
+    Mitglieder zählen ab ihrem Beitritt - Abende davor fallen für sie weg
+    (Offiziere erkennen den Beitritt an der Gildenliste; wer vorher schon in der Gilde war, zählt wie bisher).
+    Der Tooltip zeigt, wie viele Abende auf der Ersatzbank waren und ab wann gezählt wird.
+  * Anwesenheit von Hand ändern (Gildenmeister, Offiziere): Datenbank -> Spieler -> Rechtsklick auf den Namen ->
+    "Anwesenheit ändern". Je Raidabend der letzten 4 Wochen: dabei, Ersatzbank oder nicht dabei (zählt als 0) -
+    z. B. wer auf der Ersatzbank stand, aber ausgefallen ist. "wie aufgezeichnet" nimmt es zurück. Geht an alle
+    (ältere Versionen ignorieren es) und über die Companion-App in die Webapp. Alle anderen können es ansehen.
+  * Council-Fenster: Hinweise bei allen, die das Item wollen - "heute schon 1 Item", "neu seit 5 Tagen" (Beitritt in den
+    letzten 4 Wochen), "keine Prio-Liste" (vor "trägt: ...", ganz im Tooltip der Zeile).
+  * Item-Tooltip (überall im Spiel): wer das Item auf der Prio-Liste hat, z. B. "NexLoot: Prio im Raid: Lyria (P1),
+    Kael (P3) (+2 nicht dabei)". Wer es schon hat, steht nicht dabei.
+  * Reroll: Rechtsklick -> "Auf neuen Charakter übertragen" - Loot und Anwesenheit des alten Charakters zählen dann
+    für den neuen (er gilt auch nicht als neues Mitglied). Die Historie bleibt mit dem alten Namen stehen. Rückgängig:
+    Rechtsklick auf den neuen Charakter.
+  * Nex-Coins: nichts wird gelöscht - die Stände bleiben gespeichert, werden aber nicht mehr angezeigt oder
+    verändert. /nex coins und /nex decay sagen nur noch Bescheid. Die letzte Version mit Coins ist 0.41.2.
+  * Prio-Listen (neue Seite "Prio-Liste", /nex prio): jeder setzt bis zu 10 Items, die er sich wünscht - per
+    Shift-Klick auf ein Item (Taschen, Chat, AtlasLoot), solange die Seite offen ist. Oben = am dringendsten.
+    "habe ich" setzt NexLoot selbst (Loot-Verlauf oder angelegt), sonst von Hand. Alle sehen alle Listen ("Wer will
+    was?"), der Council sieht beim Abstimmen den Platz (P1, P2 ...). Gleiche Liste wie in der Webapp.
+  * Antworten von Spielern mit älterer Version: "Nex-Coins" zählt als Upgrade, "Raid OS" als Offspec.
+  * Rechte: "Freigeben & zuteilen" heißt jetzt "Zuteilen", "Coins & Verwaltung" heißt "Verwaltung",
+    "Raid-Punkte verteilen" gibt es nicht mehr.
+
+0.41.2
+  * Raid-Setup: die Must-have-Leiste über den Gruppen ist weg (wie in der Webapp 0.41.2). Dort steht jetzt eine Zeile
+    "Im Raid": "Must-haves 14/15", was fehlt (rot) sowie Buffs und Debuffs im Raid. "Buffs & Debuffs" zeigt alles,
+    die Must-haves mit einem Stern hinter dem Namen - fehlt eins, steht es rot da.
+
+0.41.1
+  * "Segen der Rettung" aus den Buffs entfernt - den gibt es in WoW Forever nicht mehr (wie in der Webapp).
+
+0.41.0
+  * Raid-Setup: Kategorien aus dem Raid-Planer (Webapp 0.41, wie bei Raid-Helper), z. B. "Gruppe 1" = Gruppen 1+2,
+    "Gruppe 2" = Gruppen 3+4, "Flex" = Gruppe 5. Jede Kategorie ist ein eigener Run: oben ein Reiter je Kategorie
+    (gewählt ist zuerst deine), "Alle einladen", "Gruppen einteilen" und "Aufgaben ansagen" gelten nur für die
+    gewählte. Must-haves und "Buffs & Debuffs" zeigen, was in dieser Kategorie vorhanden ist. Die Gruppen behalten
+    ihre Nummern (wie im Planer und bei Raid-Helper).
+  * "Du:" und der Hinweis im Chat nennen die Kategorie ("du bist in „Gruppe 2“, Gruppe 3").
+  * Verteilen über die Gilde mit Kategorien; ältere Versionen bekommen die Setups wie bisher (ohne Kategorien), ein
+    Stand mit Kategorien ersetzt einen gleich alten ohne.
+
+0.40.1
+  * Durchsicht vor dem Gruppentest: Raidabend mit 5 Spielern durchgespielt (Abstimmen, Zeitlimit, Freigeben,
+    Zuteilen, Übergaben, /reload von Spieler und Host, Host fällt aus und ein Offizier übernimmt, Auto-Loot,
+    Coins für Gruppe und Ersatzbank, Auto-Einladung, gemischte Versionen 0.38/0.39/0.40) - alles stabil.
+  * Behoben: Item-Tooltip "NexLoot: zuletzt an ..." blieb auf Spielversionen ohne neue Tooltip-Schnittstelle leer.
+  * Aufgeräumt: ungenutzte Funktionen, Variablen und Übersetzungen entfernt (kein anderes Verhalten).
+
+0.40.0
+  * Neues Farbschema "WoW Classic" (Optionen / Zahnrad): dunkler Marmor-Hintergrund und goldener Dialograhmen um
+    jedes Fenster, Tooltip-Ränder um die Kästen, rote Blizzard-Knöpfe mit goldener Schrift, das rote X zum
+    Schließen, Eingabefelder wie im Spiel und goldene Überschriften - mit den Texturen des Spiels, in allen
+    NexLoot-Fenstern. Zurück zum gewohnten Aussehen: Farbschema "Modern".
+
+0.39.0
+  * Raid-Setup: Must-have Buffs und Debuffs aus der Webapp. Über den Gruppen eine Leiste mit den Symbolen:
+    farbig = jemand in den Gruppen kann es, grau = fehlt. Maus drüber: wer dafür eingeteilt ist.
+  * Knopf "Buffs & Debuffs": alle Buffs und Debuffs im Raid auf einen Blick (hell = vorhanden, grau = fehlt im
+    ganzen Raid), nach Art sortiert, mit den Zuteilungen in Gold.
+  * Zuteilungen aus dem Raid-Planer der Webapp: wer welchen Fluch und Debuff, welche Totems, Schlachtruf und Segen
+    macht, Seelenstein (auf wen) ... Deine Aufgabe steht oben bei "Du:", und NexLoot meldet im Chat, wenn sie sich
+    ändert.
+  * "Aufgaben ansagen" (Raidleiter / Assistent im Raid, auch /nex setup ansagen): schreibt alle Zuteilungen in den
+    Raid-Chat.
+  * Raid-Talente: NexLoot schickt mit den Talentpunkten mit, ob du z. B. Rechtfertigung, Rudelführer, Aura des
+    Volltreffers oder Seele der Macht wirklich geskillt hast. Die Webapp zählt dann nur, wer es geskillt hat. Im Spiel
+    warnt NexLoot den Raidleiter, wenn jemand aus dem Raid für etwas eingeteilt ist, das er nicht geskillt hat (Hinweis
+    im Chat, rotes "!" in der Übersicht, roter Rand in der Leiste); deine eigene Aufgabe steht dann rot bei "Du:".
+  * Braucht beim Offizier die Companion-App 1.11; Setups, die vorher veröffentlicht wurden, in der Webapp einmal neu
+    speichern. Ältere NexLoot-Versionen bekommen die Setups weiter wie bisher (ohne Must-haves).
+
+0.38.1
+  * Ausrüstung: "ohne Verzauberung" auch bei Kopf und Beine - die lassen sich in WoW Forever verzaubern.
+    Nebenhand-Gegenstände (ohne Schild/Waffe) zählen wieder mit (0.37 hatte sie ausgenommen). Halskette war
+    schon dabei. Gilt für "Mitglieder" (gelbe Ecke, Zahl ohne Verzauberung) und /nex ausrüstung.
+
+0.38.0
+  * Farbschema "Modern" ist jetzt der Standard - für alle, die kein anderes gewählt haben (auch wer bisher den
+    alten Standard "Nacht" hatte). Zurück: Optionen -> Farbschema -> Nacht.
+  * Auto-Einladung (Optionen -> Allgemein, nur für dich): Wer dir ein Stichwort flüstert, bekommt eine Einladung.
+    Einstellbar: das Stichwort (Standard "inv", auch mehrere: "inv, +"; Groß/klein egal, die Nachricht muss genau
+    das Wort sein), nur aus der Gilde oder alle, und ob eine volle Gruppe zum Schlachtzug wird (Standard an; nie im
+    Dungeon). Einladen kann nur der Gruppenleiter (im Raid auch Assistenten). Schnell an/aus: /nex autoinv,
+    Stichwort setzen: /nex autoinv <Wort>.
+  * Einladen (auch "Alle einladen" im Raid-Setup): lehnt jemand ab oder ist schon in einer Gruppe, ist sein Platz
+    gleich wieder frei (vorher erst nach gut einer Minute).
+  * Optionen: Zeilen etwas enger, damit die Auto-Einladung Platz hat.
+
+0.37.2
+  * Minimap-Knopf erscheint jetzt auch in den Knopf-Leisten anderer Addons (z. B. EllesmereUI "Minimap Button
+    Grouping"): NexLoot zeigt ihn gleich beim Laden und so, wie diese Addons es erwarten. Liegt er in so einer Leiste,
+    ordnet die das Addon (NexLoot schiebt ihn dann nicht mehr an den Kartenrand).
+  * Listen "Mitglieder" und "Berufe": Zeilen ohne den hellen Rand, nur noch abwechselnd hinterlegt.
+
+0.37.1
+  * Beruf verlernt oder neu gelernt: NexLoot meldet das gleich (vorher erst nach bis zu 10 Minuten) und vergisst die
+    Rezepte des verlernten Berufs - in der Webapp nach dem nächsten /reload oder Ausloggen.
+  * Höchstens 2 Hauptberufe: meldet das Spiel nach dem Verlernen noch den alten Beruf (bis zum Neuladen), zählt er
+    nicht mehr - entschieden über die Zauber der Berufe, die man beim Verlernen sofort verliert.
+
+0.37.0
+  * Neue Seite "Mitglieder" (links unter GILDE, auch /nex gilde [Name]): die Gildenliste wie in der Webapp - für alle.
+    Level, Rolle, Hauptberufe, Ø Itemlevel, online bzw. zuletzt online. Spaltenköpfe anklicken sortiert (noch ein Klick:
+    umgekehrt), dazu Suche (Name, Klasse, Rang, Beruf), Klassen-Auswahl und "nur online".
+  * Name anklicken: rechts alles zu diesem Charakter - Berufe mit Skill, Talente, Nebenberufe und die Ausrüstung wie beim
+    Betrachten: Itemlevel, Seltenheit, Verzauberung (gelbe Ecke = fehlt). Maus über ein Item zeigt den Tooltip, Shift-Klick
+    stellt es in den Chat. Rechtsklick auf einen Namen flüstert ihn an.
+  * Dafür merken sich jetzt alle (nicht nur Offiziere) Rolle, Talente, Berufe und Ausrüstung, die NexLoot in der Gilde
+    sieht. Was fehlt (z. B. von allen, die offline sind), schickt ein Offizier - nur das, was sich unterscheidet.
+    Ist kein Offizier online, fragt NexLoot die anderen direkt.
+  * /nex ausrüstung und die Seite: Nebenhand-Gegenstände (kein Schild, keine Waffe) zählen nicht mehr als
+    "ohne Verzauberung" - die lassen sich nicht verzaubern.
+  * Berufe-Seite: als Skill steht der höhere aus Berufsfenster und Infos (vorher konnte ein älterer Stand dastehen).
+  * Offiziere: /nex gilde status zeigt den Stand der Gildenliste für die Webapp (vorher /nex gilde).
+
+0.36.1
+  * Berufe-Seite: richtige Symbole. WoW Forever gibt für hergestellte Items nur ein Platzhalter-Symbol heraus -
+    NexLoot kennt jetzt die Symbole aller Rezepte (wie im Berufsfenster: das Symbol des hergestellten Items).
+
+0.36.0
+  * Berufe-Seite schöner: vor jedem Rezept sein Symbol mit Rand in der Farbe der Seltenheit, wer online ist,
+    hat einen grünen Punkt, jede zweite Zeile ist etwas heller, das Suchfeld hat eine Lupe.
+  * Sortieren (rechts über der Liste): Seltenheit (beste zuerst, mit Überschriften "Episch", "Rar" ...),
+    Name (A-Z) oder online zuerst. Verzauberungen bleiben nach Umhang, Brust ... geordnet.
+  * Seltenheiten ausblenden: Klick auf einen der farbigen Kästen (Episch, Rar, Selten, Gewöhnlich) blendet sie
+    aus, noch ein Klick zeigt sie wieder. Sortierung und Auswahl bleiben gespeichert, auch nach /reload.
+
+0.35.1
+  * Ausrüstung: Die Namen der Items kommen jetzt auch in WoW Forever in die Webapp (das Spiel liefert sie dort nur
+    noch über die neue Schnittstelle). Bei vielen Items auf einmal wartet NexLoot geduldiger auf den Server.
+
+0.35.0
+  * Ausrüstung: NexLoot liest deine angelegten Items (mit Itemlevel, Seltenheit und Verzauberung) und gibt sie
+    an die Offiziere, sobald sich etwas ändert. Die Companion-App eines Offiziers bringt sie in die Webapp:
+    im Reiter "Gilde" zum Aufklappen, im Raid-Planer stehen Itemlevel und fehlende Verzauberungen auf jeder Karte.
+  * /nex ausrüstung: die eigene Ausrüstung prüfen - Ø Itemlevel und welche Plätze noch keine Verzauberung
+    haben (Halskette, Umhang, Brust, Armschiene, Handschuhe, Stiefel, Waffe, Schild/Nebenhand).
+
+0.34.0
+  * Twinks: Wer mit einem anderen Charakter desselben WoW-Accounts online ist, gilt bei den Berufen als online -
+    zu sehen als "Thoradin Eisenhand 152 (Lyria)", im Tooltip "online als Lyria Morgentau". "Anflüstern"
+    flüstert dann den Charakter an, der gerade online ist. NexLoot kennt alle Charaktere eines Accounts, die
+    einmal mit NexLoot eingeloggt waren oder ihr Berufsfenster geöffnet haben. Wer das nicht möchte:
+    /nex twinks aus (wieder an: /nex twinks an; /nex twinks zeigt die eigenen).
+  * Online-Stand im Spiel: "X ist jetzt online/offline" wird sofort übernommen, und solange die Berufe-Seite
+    offen ist, holt NexLoot die Gildenliste alle 30 Sekunden neu.
+
+0.33.0
+  * Berufe-Seite: Rezeptnamen in ihrer Seltenheit - hergestellte Items in ihrer Item-Farbe, Verzauberungen in der
+    Farbe ihrer Formel (grün, blau, lila). Was der Lehrer beibringt, bleibt weiß.
+  * Mehr als drei Hersteller: hinter den ersten dreien steht "+2 weitere". Ein Klick auf ein Rezept zeigt alle,
+    die es können (online zuerst) - Name anklicken flüstert ihn an.
+  * Juwelierskunst und Inschriftenkunde entfernt - die gibt es in WoW Forever nicht.
+
+0.32.0
+  * Berufe-Seite neu (/nex -> "Berufe" oder /nex berufe):
+    - Suche beim Tippen, ohne Enter: NexLoot zeigt sofort alles, was es kennt, und fragt die Gilde erst nach
+      einer kurzen Tipp-Pause (nicht bei jedem Buchstaben).
+    - Übersicht: alle Berufe mit Anzahl Rezepte und Hersteller. Beruf anklicken (oder oben auswählen, oder
+      /nex berufe verzauberkunst): alle Rezepte dieses Berufs in der Gilde, hinter jedem Rezept, wer es kann.
+      Verzauberungen nach Teil sortiert (Armschiene, Brust, Umhang ...). Online in Klassenfarbe, offline grau.
+    - "nur online" zeigt nur, wer gerade da ist. "Anflüstern" fragt nach, wen, wenn mehrere online sind.
+    - Mausrad blättert durch die Liste. Maus über ein Rezept: Tooltip mit allen, die es können.
+  * Bisher sahen nur Offiziere die Rezepte von allen, Mitglieder nur, wer gerade online war. Jetzt merkt sich
+    jeder die Rezeptlisten, die in der Gilde verschickt werden. Wer einen Beruf auswählt, ruft dessen Listen ab:
+    wer online ist, schickt seine, ein Offizier die gespeicherten der anderen. Bei der Suche ergänzt ein
+    Offizier ebenfalls die Rezepte derer, die offline sind. Während einer Loot-Session gibt es das nicht.
+
+0.31.0
+  * Berufe und Rezepte: NexLoot merkt sich, welche Rezepte du kannst - einfach das Berufsfenster einmal
+    öffnen (Verzauberkunst, Schneiderei, Alchemie, Kochkunst usw.; bei Bergbau das Verhütten). Neue Rezepte
+    kommen beim nächsten Öffnen dazu. Sind Kategorien zugeklappt oder ist "nur herstellbare" angehakt, sieht
+    NexLoot nicht alles und sagt das einmal im Chat.
+  * Neue Seite "Berufe" in der Navigation (oder /nex berufe): Suche "Wer kann was herstellen?" - z. B.
+    "kreuzfahrer" oder "umhang". Gefragt werden alle in der Gilde, die online sind und NexLoot haben; die
+    Treffer zeigen Name, Beruf mit Stufe und Rezept (Maus drüber: Tooltip, Shift-Klick: Link in den Chat,
+    "Anflüstern"). Auch direkt: /nex berufe kreuzfahrer. Unten stehen deine Berufe und wie viele Rezepte
+    NexLoot schon kennt.
+  * Offiziere (Recht "Coins & Verwaltung") merken sich die Rezepte aller - die Suche zeigt dann auch, wer
+    offline ist. Die Companion-App (ab 1.9) bringt sie in die Webapp (Reiter "Gilde": Rezeptsuche und Klick
+    auf einen Beruf). Fehlt einem Offizier eine Liste, fragt NexLoot von selbst nach. Rezepte von Twinks auf
+    demselben Account kommen beim Einloggen des Offiziers mit.
+  * Nach dem Ende einer Session fragt NexLoot Offiziere, auf deren PC die Companion-App läuft: "Jetzt
+    hochladen?" - ein Klick lädt die Oberfläche neu, die Companion-App bringt die Session in die Webapp und
+    nach Discord. Ohne Nachfrage: /nex hochladen.
+  * Ältere NexLoot-Versionen ignorieren die neuen Nachrichten einfach.
+
+0.30.0
+  * Raid-Setup im Spiel: die Aufstellung, die Offiziere in der Webapp planen (Reiter "Raids"), steht jetzt auch
+    in NexLoot - neuer Eintrag "Raid-Setup" in der Navigation oder /nex setup. Oben Titel, Termin, Größe und
+    deine Gruppe ("Du: Gruppe 2"), darunter alle Gruppen mit Klassenfarben und Rolle (T / H / S), die
+    Ersatzbank und wer nicht dabei ist. Gezählt werden Spieler, Tanks, Heiler, Schaden und Klassen. Wer laut
+    Gildenliste offline ist, steht grau da, die eigene Zeile ist gold umrandet, ein grüner Strich zeigt, wer
+    schon in deiner Gruppe ist. Mehrere Setups: mit < und > blättern (eines verschwindet 6 Stunden nach
+    Raidbeginn).
+  * So kommt es ins Spiel: die Companion-App (ab 1.8) schreibt die veröffentlichten Setups in WebData.lua. Das
+    Addon eines Offiziers übernimmt sie beim Einloggen oder nach /reload und schickt sie an die Gilde. Wer
+    später einloggt, fragt nach dem neuesten Stand; es antwortet genau ein Offizier. Angenommen wird ein Stand
+    nur von Offizieren bzw. der Raidleitung. Ändert sich deine Gruppe, steht ein Hinweis im Chat.
+    Ältere NexLoot-Versionen ignorieren die Setups einfach.
+  * "Alle einladen" (Offiziere und Raidleitung, im Raid auch Raidleiter und Assistenten): lädt alle aus den
+    Gruppen ein, die online sind (nicht die Ersatzbank). Allein gehen erst 4 Einladungen raus, dann wird die
+    Gruppe ein Raid, dann kommt der Rest. Namen wie in der Gildenliste; meldet der Server "nicht gefunden",
+    versucht NexLoot die andere Schreibweise (und merkt sich, welche geklappt hat). Auch /nex setup einladen.
+  * "Gruppen einteilen" (im Raid als Raidleiter oder Assistent): verschiebt alle in ihre Gruppe aus dem Setup;
+    wer nicht im Setup steht, macht bei Bedarf Platz. Am Ende steht im Chat, wer noch fehlt. Auch
+    /nex setup einteilen.
+  * /nex setup sync (Offiziere und Raidleitung): die Setups noch einmal an die Gilde schicken.
+
+0.29.0
+  * Gildenübersicht in der Webapp: Offiziere (Recht "Coins & Verwaltung") merken sich die Gildenliste
+    (Level, Klasse, Rang, zuletzt online). Die Companion-App (ab 1.7) lädt sie beim nächsten Speichern hoch
+    (Ausloggen oder /reload); die Webapp zeigt sie im neuen Reiter "Gilde". Als Offizier fragt NexLoot die
+    Liste alle 2 Minuten neu an. Pro Gilde gespeichert: ein Twink in einer anderen Gilde überschreibt nichts.
+  * Meilensteine: steigt jemand über Level 25, 40 oder 60, trägt die Datenbank das genau einmal ein (auch
+    wenn mehrere Offiziere hochladen), mit Platz bei Level 60 ("der erste 60er der Gilde"). Eine Companion-App
+    mit Discord-Webhook postet sie. Keiner muss dafür etwas tun - die Gildenliste reicht.
+  * Eigene Infos für die Gildenübersicht: Rolle im Raid (Optionen -> "Meine Rolle im Raid": Tank / Heiler /
+    Schaden, oder /nex rolle heiler), Talentpunkte pro Baum und Berufe mit Stufe. NexLoot schickt sie an die
+    Gilde (nach dem Einloggen, wenn sie sich ändern, Berufe höchstens alle 10 Minuten); Offiziere merken sie
+    sich für die Webapp. Kommt ein Offizier online, fragt NexLoot einmal alle nach ihren Infos.
+  * Willkommensnachricht (Optionen -> "Willkommensnachricht", nur Offiziere, gilt nur für dich): wer neu in
+    die Gilde kommt, bekommt einmal eine Flüsternachricht mit Discord, Webapp und der Bitte, NexLoot zu
+    installieren. Text und Links unter "Text ..." (Platzhalter {name} = Vorname, {gilde}, {discord}, {webapp};
+    Teile mit leerem Link fallen weg), Probe mit "An mich schicken". Haben mehrere Offiziere sie an, schickt
+    nur einer. Wer austritt und innerhalb von 30 Tagen wiederkommt, bekommt keine zweite. /nex willkommen.
+  * /nex gilde: Stand der Gildenliste (wie viele Mitglieder, von wie vielen es Infos gibt).
+  * Flüstern: kommt die Bestätigung vom Server, versucht NexLoot keine zweite Namensform mehr (vorher nur bei
+    Nachrichten, die mit "[NexLoot]" anfangen).
+
+0.28.2
+  * Farbschema "Modern" (Optionen -> Farbschema oder /nex farbe modern): wie Nacht, aber Flächen und Ränder
+    deutlich dunkler und ein tieferes Blau als Akzent. Für Bildschirme bzw. Einstellungen, in denen NexLoot
+    blass und zu hell wirkt (Gamma/Helligkeit, HDR).
+  * Vergabe: das Ergebnis unter dem Item-Namen wurde abgeschnitten ("... keine Coi..."). Jetzt steht oben
+    "Ergebnis: Name (Auswahl, Wurf)", der Zusatz (z. B. "Kein anderer Upgrade-Interessent, keine Coins
+    abgezogen") in einer zweiten Zeile darunter.
+  * Neue Session: der Hinweis "x Item(s) werden nach dem Start eingestellt." lag unter den Knöpfen und war
+    abgeschnitten. Er steht jetzt in einer eigenen Zeile darüber.
+  * Behoben: Lua-Fehler "unable to find mixin or metatable (ColorMixin)" beim Prüfen der Handelszeit
+    (Übergaben, Handelsfenster). Kam seit 0.27, weil WoW diese Farbe in der Umgebung des Addons sucht.
+
+0.28.1
+  * Historie eines Spielers (Datenbank -> Historie -> "Alle Spieler" -> Spieler wählen): der wöchentliche
+    Verfall steht jetzt mit drin, mit den Coins, die ihm abgezogen wurden, z. B.
+    "Verfall -10%  -5 Coins (50 -> 45)". Gespeichert ist der Verfall nur einmal für alle; die Coins pro Spieler
+    rechnet NexLoot aus seiner Historie aus. Lässt das Abrunden zwei Stände zu (z. B. weil ältere Einträge
+    fehlen), steht "ca." davor. Ohne Spieler-Auswahl bleibt es bei "Alle - Verfall -10%".
+  * Webapp (neue index.html): genauso in der Historie mit Spieler-Filter und auf der Seite des Spielers
+    unter "Raid-Punkte und Coin-Änderungen".
+
+0.28.0
+  * Ein Fenster statt vieler: links die Navigation (Vergabe, Übergaben, Sessions, Datenbank, Optionen,
+    Version), rechts die Seite. Oben NexLoot-Zeichen, Status der Session, deine Nex-Coins und DE/EN.
+    Unten links ein Kasten mit der laufenden Session (Name, Host, wie viele Items schon vergeben sind).
+    Eigene Fenster bleiben nur die Abstimmung und Dialoge (Coins verteilen, Berechtigungen, Loot-Einstellungen ...).
+    Escape oder X schließt das Hauptfenster; /nex und der Minimap-Knopf öffnen es.
+  * Vergabe neu aufgebaut: links die Items der Session mit Namen und Stand ("Bereit zur Freigabe",
+    "Vergeben an ..."), Filter Alle / Offen. Rechts das Item, darunter der Stand im farbigen Kasten
+    (z. B. "Vorschlag: ..."), die Spieler-Tabelle mit eigener Spalte "Notiz / trägt" und die Antwort
+    als farbige Pille. Unten die Knöpfe: links für das Item (Freigeben, Zuteilen, Entzaubern, Neu öffnen),
+    rechts für die Session (Coins verteilen, Session beenden in Rot, Session schließen, Übernehmen,
+    Alte Session ...). "Alte Session ..." (vorher "Session") gibt es nur, solange keine Session läuft.
+  * Abstimmung: die Knöpfe sind in der Farbe ihrer Stufe, die gewählte ist ausgefuellt. Restzeit oben rechts,
+    darunter Session und Host, der Zeitbalken in der Akzentfarbe.
+  * Datenbank: Reiter Coins als Tabelle (#, Spieler, Nex-Coins mit Balken, Items, zuletzt gewonnen), unten
+    "N Spieler - N Nex-Coins".
+  * Optionen in zwei Spalten: links Allgemein (Sprache, Farbschema, Fenstergröße, Minimap) und Gilde
+    (Berechtigungen, Loot-Auswahl), rechts für Gildenmeister und Offiziere Loot (Auto-Loot, Entzauberer,
+    "Kein Interesse" gleich entzaubern, Knopf "Loot-Einstellungen ...") und Daten löschen. Den Knopf "Loot"
+    und das Zahnrad gibt es nicht mehr.
+  * Neuer Look: deckende Fenster mit feinem Rand, eigene schmale Scrollbalken statt der Blizzard-Pfeile,
+    weiße Titel mit NexLoot-Zeichen. Die Farbschemata färben alles mit.
+  * Fenstergröße: das Hauptfenster übernimmt die Größe der früheren Vergabe; Strg + Mausrad und die
+    Ecke unten rechts gelten für das ganze Hauptfenster.
+
+0.27.0
+  * Deutsch und Englisch: NexLoot richtet sich nach der Spielsprache (deutsches Spiel = Deutsch, sonst
+    Englisch). Umstellen in den Optionen (Zeile "Sprache") oder mit /nex sprache en bzw. /nex sprache de.
+    Das gilt sofort, ohne /reload, und nur für dich. Englische Befehle gehen auch: /nex options, rights,
+    delete, disenchanter, takeover, size, language (die deutschen bleiben).
+  * Gespeicherte Daten bleiben deutsch (Historie, Ergebnisse, Sessions), damit Webapp, Companion-App und
+    ältere NexLoot-Versionen sie weiter lesen. Auf Englisch zeigt NexLoot sie übersetzt an. Ansagen im
+    Raid-Chat und Flüster-Nachrichten kommen in der Sprache dessen, der sie auslöst.
+  * Intern: NexLoot.lua ist in 17 Dateien aufgeteilt (Reihenfolge in NexLoot.toc), dazu Locale_en.lua mit
+    den englischen Texten. Am Verhalten ändert das nichts. Die kleineren Dateien umgehen nebenbei einen
+    Fehler von Lua 5.1 bei sehr großen Dateien: im Test standen im Fenster "Offene Übergaben" die
+    Spaltenköpfe "Noch handelbar" und "Gewonnen" zu weit rechts.
+
+0.26.1
+  * Aufgeräumt, keine neuen Funktionen: Discord-Modus für den alten Nex-Coins-Bot entfernt
+    (/nex discord - die Companion-App postet die Raids per Webhook), nie benutzter Code entfernt,
+    Versionsgeschichte aus NexLoot.lua in diese Datei verschoben.
+
+0.12
+  * Im Chat steht pro Item nur noch der Gewinner. Offene Übergaben im eigenen Fenster
+    (/nex trades). Alle Fenster skalierbar (Strg + Mausrad oder Ecke unten rechts ziehen).
+    Der Host führt seine Session nach Disconnect/Reload einfach weiter. Session-Datenbank
+    (/nex sessions) mit Status aktiv / geschlossen / unterbrochen.
+
+0.13
+  * Sessions bekommen beim Start einen Namen (oder eine alte Session wird fortgesetzt) und
+    werden mit allen abgeglichen. Datenbank-Filter (Freitext, Spieler, Session). Rechte pro
+    Gildenrang (/nex rechte, ändern nur Gildenmeister + ALWAYS_ALLOWED). Antworten der anderen
+    sieht man erst nach der Freigabe (außer Host und Ränge mit Recht). Abgleich beim Einloggen
+    auch ohne Gruppe über die Gilde.
+
+0.14
+  * Gildenmeister + Offiziere haben standardmäßig alle Rechte (wie ALWAYS_ALLOWED), neu
+    "Session beenden" und "Rechte ändern". Mit "Session leiten" kann man Items in die laufende
+    Session eines anderen Hosts stellen (Ja/Nein-Abfrage, das Item bleibt beim Einsteller).
+    Versionen anzeigen + alte Versionen anflüstern. Restzeit der Handelbarkeit im Übergaben-
+    Fenster, Warnung bei 15 Min., Erinnerungen an den Gewinner. Daten aus der Webapp (WebData.lua,
+    geschrieben von der Companion-App) werden beim Laden übernommen, wenn sie neuer sind.
+
+0.14.1
+  * Webapp-Stand wird nicht übernommen, wenn im Spiel seit dem letzten Abgleich etwas
+    geändert wurde (die Companion-App gleicht das zuerst ab). Warnung für Offiziere, wenn die
+    Companion-App lange nicht mehr abgeglichen hat.
+
+0.15
+  * Sessions übergreifend: eine alte Session eines anderen Hosts fortsetzen, eine laufende
+    Session übernehmen, wenn der Host weg ist. Coins im Datenbank-Fenster per Klick ändern (mit
+    Grund), Spieler löschen (mit Ja/Nein). Minus-Coins nur von Hand, Verfall und Gewinne führen
+    nie ins Minus. Jede Coin-Änderung steht in der Historie. Eine gemeinsame Größe für alle
+    NexLoot-Fenster, als Faktor auf die Skalierung des Spiels.
+
+0.16
+  * "Freigeben" würfelt nur noch aus und zeigt einen Vorschlag. Zugeteilt wird immer von Hand:
+    Rechtsklick auf einen Spieler -> "Zuteilen an ..." -> Fenster "Zuteilen". Erst dann werden Coins
+    abgezogen, die Historie geschrieben, die Übergabe vorgemerkt und der Gewinner im Chat angesagt.
+
+0.17
+  * Knopf "Loot" im Vergabe-Fenster (/nex loot) für den Plündermeister: Auto-Loot nach Qualität
+    (Grün / Blau / Episch: an mich, an den Entzauberer oder an Spieler X) und Item-Regeln
+    ("dieses Item geht immer an X"). Entzauberer festlegen: bekommt Items ohne Interesse ("Entzaubern",
+    auf Wunsch gleich beim Freigeben) und beim Session-Ende, was niemand bekommen hat.
+    "Upgrade + Coins" erst ab 30 Nex-Coins (zählt beim Auswürfeln; wer weniger hat, zählt als "Upgrade").
+
+0.18
+  * Jedes Fenster wieder mit eigener Größe. Optionen (Zahnrad) mit Farbschema. Auto-Loot an: als
+    Gruppenleiter wird man Plündermeister, die Schwelle passt sich den Loot-Einstellungen an. Historie-Filter
+    als Auswahl (Alles / Nur Items / Nur Coins). Knopf "Sessions" im Vergabe-Fenster entfällt (= Datenbank).
+
+0.18.1
+  * "Zuteilen" teilt direkt zu, ohne Extra-Fenster (Optionen: "erst nachfragen" holt es zurück).
+    Kosten in Coins stehen vorher in der Leiste und im Rechtsklick-Menü.
+
+0.19
+  * Knopf "Nex-Coins" im Vergabe-Fenster (Offiziere, solange eine Session da ist): Fenster mit Betrag,
+    Grund und allen Session-Mitgliedern mit Häkchen - wer kein Häkchen hat, bekommt nichts.
+
+0.20
+  * Loot-Einstellungen nur noch für Gildenmeister und Offiziere. Optionen (Zahnrad) für sie mit
+    "Daten löschen": Historie / Coins / Sessions - alles, älter als 6 Monate oder 1 Tag zurücksetzen,
+    nur mit Passwort. Geht über einen Voll-Abgleich an alle; gelöschte Sessions merkt sich jeder (Marker),
+    damit sie nicht von anderen wieder eingespielt werden. Coins-Protokoll (lokal, 3 Tage) für "1 Tag zurück".
+
+0.21
+  * Start-Dialog zeigt die eingereihten Items (mit X zum Entfernen). Spieler löschen = komplett (Coins und
+    alle Historie-Einträge, auch /nex löschen Name). Knopf "Session" neben "Datenbank": eine alte Session
+    nachträglich öffnen (ohne Item), z. B. um Nex-Coins an alle zu verteilen, die dabei waren. Dafür merkt
+    sich jede Session ihre Teilnehmer; im Fenster "Nex-Coins verteilen" kann man Spieler von Hand dazunehmen.
+
+0.22
+  * "Coins für die Gruppe" merkt sich, wer sie bekommen hat (Klick in der Historie: Liste; Spieler-Filter
+    findet sie). Nachträglich geöffnete Session: Knopf "Session schließen". Verfall nur einmal: wer ihn machen
+    will, meldet sich erst - nur einer (neuester Stand) führt ihn aus. /nex help zeigt nur, was man nutzen darf.
+    Loot: "an mich + Session" entfällt, "an mich" heißt jetzt "an den Lootmaster (mich)".
+
+0.22.1
+  * Fortgesetzte Session: die Items aus dem früheren Teil stehen wieder in der Vergabe (vergeben, nur ansehen).
+
+0.22.2
+  * Historie eines Spielers zeigt "Coins für die Gruppe" als seinen Eintrag. Ältere Gruppen-Coins ohne Liste
+    bekommen sie aus dem Coins-Protokoll (letzte 3 Tage), wenn sie genau passt. Knöpfe oben rechts rücken zusammen.
+
+0.23
+  * Beim Abstimmen gehen die getragenen Items (gleicher Platz) und eine kurze Notiz mit; die Vergabe zeigt
+    "trägt: [Item]" und die Notiz. Ersatzbank im Fenster "Nex-Coins verteilen" (online in der Gilde, nicht in der
+    Gruppe, eigener Betrag). Minimap-Knopf. Wipe-Passwort legt der Gildenmeister fest. ALWAYS_ALLOWED gilt nur für
+    Mitglieder der eigenen Gilde (öffentliche Version: in fremden Gilden hat niemand dadurch Rechte).
+
+0.24
+  * Der wöchentliche Coin-Verfall (Mittwoch 5:30) kommt aus der Datenbank, das Addon zieht nichts mehr
+    automatisch ab. "/nex decay now" bleibt nur für den Notfall (macht nur etwas, wenn eine Woche fehlt).
+
+0.25
+  * "Upgrade + Coins" heißt "Nex-Coins", neue Wahl "Transmog" (zwischen OS/PvP und Passen). Namen und Farben
+    der Auswahl stellt ein, wer "Berechtigungen ändern" darf (Optionen, gilt für alle). Knopf "Berechtigungen",
+    neues Recht "Session übernehmen" (Standard: Offiziersränge). Nex-Coins-Fenster zeigt, ob in der Session schon
+    Coins vergeben wurden; "Session beenden" fragt nach, wenn noch keine. "Alle anschreiben": eine Nachricht pro
+    Spieler. Fortgesetzte Session: Items aus dem früheren Teil lassen sich neu öffnen (Vergabe zurücknehmen).
+
+0.25.1
+  * Jede Session merkt sich pro Item die Antworten, Würfe und Notizen. Nachträglich geöffnet (Knopf
+    "Session") bzw. früherer Teil einer fortgesetzten Session: alles sichtbar, Offiziere können Antworten
+    korrigieren (nur der Korrigierte würfelt neu) und neu zuteilen - Coins werden dabei zurück- bzw. neu gebucht.
+
+0.25.2
+  * Knopf "Coins verteilen" (hieß wie die Wahl "Nex-Coins").
+
+0.25.3
+  * Option "Zuteilen: erst nachfragen" (Fenster "Zuteilen") entfernt - "Zuteilen" teilt immer direkt zu.
+
+0.25.4
+  * Itemliste links im Vergabe-Fenster mit Scrollbalken (Pfeile + Schieber, wie die Spielerliste).
+
+0.26.0
+  * Berechtigungen mit Rollen: jeder Gildenrang bekommt eine Rolle (Mitglied, Raidleitung, Offizier,
+    Gildenleitung), einzelne Spieler zusätzlich eine höhere (ohne Beförderung). "Erweitert": Rechte einzeln.
+    Neue Rechte "Freigeben & zuteilen" (F) und "Raid-Punkte verteilen" (G) - bisher Teil von "Coins & Freigabe"
+    (ältere Einstellungen: wer E hatte, bekommt F und G). Knopf "Berechtigungen" jetzt in den Optionen,
+    Knopf "Version" im Vergabe-Fenster (statt "Versionen" in der Datenbank).
