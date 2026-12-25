@@ -65,7 +65,7 @@ namespace NexLootSetup
             bool met; public void Seen() { seen = Now(); bye = 0; }
             public void Met() { if (!met) { met = true; Log("Fenster verbunden"); } Seen(); }
             public void Bye() { bye = Now(); }
-            int live; bool ever; long liveEnd; Process win; DateTime winAt; readonly object lk = new object();
+            int live; bool ever; long liveEnd; readonly object lk = new object();
             public void Live(int d) { lock (lk) { live += d; if (d > 0) ever = true; if (live == 0) liveEnd = Now(); } }
             public void Quit() { new Timer(delegate { end.Set(); }, null, 600, Timeout.Infinite); }
             public void Recheck() { recheck = true; }
@@ -126,7 +126,7 @@ namespace NexLootSetup
             public void Show()
             {
                 Seen(); string e = Windows ? Edge() : null;
-                try { if (e != null) { win = Process.Start(new ProcessStartInfo(e, "--app=" + Srv.Url + " --window-size=1100,780") { UseShellExecute = false }); winAt = DateTime.UtcNow; return; } } catch (Exception x) { Log("Fenster: " + x.Message); }
+                try { if (e != null) { Process.Start(new ProcessStartInfo(e, "--app=" + Srv.Url + " --window-size=1100,780") { UseShellExecute = false }); return; } } catch (Exception x) { Log("Fenster: " + x.Message); }
                 if (Windows) Process.Start(new ProcessStartInfo(Srv.Url) { UseShellExecute = true });
             }
             public void Loop(EventWaitHandle again)
@@ -136,9 +136,7 @@ namespace NexLootSetup
                 {
                     if (again != null && again.WaitOne(0)) Show();
                     long n = Now(); if (Flow.Busy) continue; bool open; long since; lock (lk) { open = live > 0; since = ever && !open ? n - liveEnd : -1; }
-                    if (win != null && win.HasExited && (DateTime.UtcNow - winAt).TotalSeconds < 8) win = null;     // Edge lief schon und hat das Fenster übernommen
-                    bool weg = win != null && win.HasExited;
-                    if (bye > 0 && n - bye > Speed(5000) + 500 || weg && since > 2500 || since > 60000 && n - seen > 60000 || !open && n - seen > 180000) return;     // Fenster zu
+                    if (bye > 0 && n - bye > Speed(5000) + 500 || since > 8000 || !open && n - seen > 180000) return;     // Fenster zu (ein neu geladenes meldet sich nach einer Sekunde wieder)
                 }
             }
         }
