@@ -204,4 +204,4 @@ document.addEventListener("input", function (ev) {
 window.addEventListener("pagehide", function () { navigator.sendBeacon("/api/bye", TOKEN); });
 document.addEventListener("visibilitychange", function () { if (!document.hidden) poll(); });
 if (!TOKEN) gone("Bitte starte NexLoot Setup.exe. / Please start NexLoot Setup.exe.");
-else { poll(); poll.t = setInterval(poll, 700); }
+else { poll(); poll.t = setInterval(poll, 700); new EventSource("/live?t=" + TOKEN); } // (die offene Verbindung zeigt dem Programm, dass das Fenster noch da ist)

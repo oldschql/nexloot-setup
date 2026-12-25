@@ -13,10 +13,10 @@ namespace NexLootSetup
     public class LocalServer
     {
         public readonly int Port; public readonly string Token = Program.Random(40);
-        readonly TcpListener l; readonly Payload p; readonly Func<string, object, object> api;
-        public LocalServer(Payload p, Func<string, object, object> api)
+        readonly TcpListener l; readonly Payload p; readonly Func<string, object, object> api; readonly Action<int> live;
+        public LocalServer(Payload p, Func<string, object, object> api, Action<int> live)
         {
-            this.p = p; this.api = api; l = new TcpListener(IPAddress.Loopback, 0); l.Start(16); Port = ((IPEndPoint)l.LocalEndpoint).Port;
+            this.p = p; this.api = api; this.live = live; l = new TcpListener(IPAddress.Loopback, 0); l.Start(16); Port = ((IPEndPoint)l.LocalEndpoint).Port;
             new Thread(Loop) { IsBackground = true, Name = "Webserver" }.Start();
         }
         public string Url { get { return "http://localhost:" + Port + "/#t=" + Token; } }
@@ -25,7 +25,7 @@ namespace NexLootSetup
             while (true)
             {
                 TcpClient c; try { c = l.AcceptTcpClient(); } catch (SocketException) { return; }
-                ThreadPool.QueueUserWorkItem(delegate { try { using (c) Serve(c); } catch (IOException) { } catch (SocketException) { } catch (ObjectDisposedException) { } });
+                new Thread(delegate () { try { using (c) Serve(c); } catch (IOException) { } catch (SocketException) { } catch (ObjectDisposedException) { } }) { IsBackground = true }.Start();
             }
         }
         void Serve(TcpClient c)
@@ -44,6 +44,7 @@ namespace NexLootSetup
             string host; h.TryGetValue("Host", out host);
             if (host != "localhost:" + Port && host != "127.0.0.1:" + Port) { Send(s, 421, "text/plain", new byte[0]); return; }
             string path = q[1].Split('?')[0];
+            if (path == "/live" && q[0] == "GET" && q[1] == "/live?t=" + Token) { Live(s); return; }
             if (q[0] == "GET" || q[0] == "HEAD")
             {
                 string f = path == "/" ? "index.html" : path.TrimStart('/'); var d = p.Get("ui/" + f);
@@ -63,6 +64,12 @@ namespace NexLootSetup
             catch (NetEx e) { code = 400; Program.Log("Netz: " + e.Message); r = Json.Obj("error", Program.T("Keine Verbindung ins Internet. Bitte versuche es gleich noch einmal.", "No internet connection. Please try again in a moment."), "id", "net"); }
             catch (Exception e) { code = 500; Program.Log("Fehler in " + path + ": " + e); r = Json.Obj("error", Program.T("Da ist etwas schiefgegangen: ", "Something went wrong: ") + e.Message, "id", ""); }
             Send(s, code, "application/json; charset=utf-8", Encoding.UTF8.GetBytes(Json.Write(r)));
+        }
+        // Bleibt offen, solange das Fenster da ist. Reißt die Verbindung ab, ist es zu.
+        void Live(Stream s)
+        {
+            var h = Encoding.ASCII.GetBytes("HTTP/1.1 200 X\r\nContent-Type: text/event-stream\r\nCache-Control: no-store\r\nConnection: close\r\n\r\nretry: 1000\n\n"); var z = Encoding.ASCII.GetBytes(":\n\n");
+            live(1); try { s.Write(h, 0, h.Length); while (true) { s.Flush(); Thread.Sleep(1000); s.Write(z, 0, z.Length); } } finally { live(-1); }
         }
         static string Mime(string f)
         {

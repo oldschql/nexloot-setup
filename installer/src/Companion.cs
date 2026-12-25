@@ -73,6 +73,8 @@ namespace NexLootSetup
         }
 
         static string Sys(string rel) { return Path.Combine(Environment.GetEnvironmentVariable("SystemRoot") ?? @"C:\Windows", rel); }
+        // Wurde das Setup aus PowerShell 7 gestartet, zeigt PSModulePath auf dessen Module; damit startet die Windows PowerShell nicht richtig
+        static ProcessStartInfo Clean(ProcessStartInfo i) { i.EnvironmentVariables.Remove("PSModulePath"); return i; }
         static void Launch(out string file, out string args)
         {
             string ps = Sys(@"System32\WindowsPowerShell\v1.0\powershell.exe"), ch = Sys(@"System32\conhost.exe");
@@ -97,13 +99,13 @@ namespace NexLootSetup
         {
             if (!Program.Windows) return;
             const string cmd = "Get-CimInstance Win32_Process -Filter \\\"Name='powershell.exe'\\\" | Where-Object { $_.CommandLine -like '*NexLootCompanion.ps1*' -and $_.ProcessId -ne $PID } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }";
-            using (var p = Process.Start(new ProcessStartInfo(Sys(@"System32\WindowsPowerShell\v1.0\powershell.exe"), "-NoProfile -NonInteractive -Command \"" + cmd + "\"") { UseShellExecute = false, CreateNoWindow = true })) p.WaitForExit(20000);
+            using (var p = Process.Start(Clean(new ProcessStartInfo(Sys(@"System32\WindowsPowerShell\v1.0\powershell.exe"), "-NoProfile -NonInteractive -Command \"" + cmd + "\"") { UseShellExecute = false, CreateNoWindow = true }))) p.WaitForExit(20000);
         }
         public static void Start()
         {
             if (!Program.Windows) return;
             string file, args; Launch(out file, out args);
-            Process.Start(new ProcessStartInfo(file, args) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = AppDir });
+            Process.Start(Clean(new ProcessStartInfo(file, args) { UseShellExecute = false, CreateNoWindow = true, WorkingDirectory = AppDir }));
         }
     }
 }

@@ -8,7 +8,7 @@ EXE, REL = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2]); OUT = os.
 def check(n, v, d=''):
     global OK
     print(('  ok   ' if v else '  FEHL ') + n + ('' if v else '   -> ' + str(d)[:900]), flush=True); OK = OK and bool(v)
-def ps(c, t=60): r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8; ' + c], capture_output=True, timeout=t); return r.stdout.decode('utf-8', 'replace').strip() or r.stderr.decode('utf-8', 'replace').strip()
+def ps(c, t=60): r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8; ' + c], capture_output=True, timeout=t, env={k: v for k, v in os.environ.items() if k.upper() != 'PSMODULEPATH'}); return r.stdout.decode('utf-8', 'replace').strip() or r.stderr.decode('utf-8', 'replace').strip()
 AD, LAD = os.environ['APPDATA'], os.environ['LOCALAPPDATA']; LOG = LAD + r'\NexLoot Setup\protokoll.txt'
 def log(): return open(LOG, encoding='utf-8').read() if os.path.exists(LOG) else ''
 def comp(): return int(ps("@(Get-CimInstance Win32_Process -Filter \"Name='powershell.exe'\" | ? { $_.CommandLine -like '*NexLootCompanion.ps1*' -and $_.ProcessId -ne $PID }).Count") or 0)
