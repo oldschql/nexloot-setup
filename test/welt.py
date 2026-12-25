@@ -1,7 +1,6 @@
 """Nachgebaute Dienste für den Test des NexLoot Setup: Supabase (mit echter lokaler Datenbank), Netlify, Discord, Warcraft Logs, Raid-Helper."""
 import sys, json, re, io, zipfile, threading, time, urllib.parse, base64, http.server, email.parser, email.policy
 try: # mit echter lokaler Datenbank (nur beim Entwickeln); ohne sie antwortet die Datenbank mit festen Werten
-    sys.path[:0] = ['/home/claude/a052/setup/db', '/home/claude/a052/schema_live', '/home/claude/a052/test']
     import inst_db, psycopg2
     from notifylib import Services, Edge
 except ImportError: inst_db = None

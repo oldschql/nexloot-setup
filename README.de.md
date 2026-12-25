@@ -8,8 +8,8 @@ Tarife reichen.
 
 ## Gilde einrichten
 
-1. **NexLoot Setup.exe** unter [Releases](https://github.com/oldschql/nexloot-setup/releases/latest) laden und starten.
-2. **Neu einrichten** wählen und den sieben Schritten folgen. Das dauert etwa 15 Minuten.
+1. **NexLoot-Setup.exe** unter [Releases](https://github.com/oldschql/nexloot-setup/releases/latest) laden und starten.
+2. **Neu einrichten** wählen und den sieben Schritten folgen.
 3. Am Ende öffnet das Setup eure Webseite. Melde dich mit Discord an, und du bist der erste Offizier.
 
 Du brauchst Windows 10 oder 11, eine E-Mail-Adresse und ein Discord-Konto. Die kostenlosen Konten bei
@@ -18,10 +18,16 @@ Du brauchst Windows 10 oder 11, eine E-Mail-Adresse und ein Discord-Konto. Die k
 Windows zeigt bei Programmen, die es noch nicht kennt, einen blauen Hinweis: **Weitere Informationen**, dann
 **Trotzdem ausführen**.
 
+Das ist die erste Version. Hakt ein Schritt, schreib bitte ein
+[Issue](https://github.com/oldschql/nexloot-setup/issues) mit einem Screenshot. Das Setup merkt sich, wo du warst, du
+kannst es jederzeit neu starten. Die Companion-App, die im Hintergrund läuft, gibt es bisher nur auf Deutsch.
+
+![Das Fenster des Setups](docs/setup.png)
+
 | Wer | Was er braucht |
 |---|---|
-| Gildenleiter | einmal NexLoot Setup.exe |
-| Offiziere | NexLoot Setup.exe, **Ich habe einen Verbindungscode** |
+| Gildenleiter | einmal NexLoot-Setup.exe |
+| Offiziere | NexLoot-Setup.exe, **Ich habe einen Verbindungscode** |
 | Alle anderen | das Addon NexLoot von CurseForge und die Webseite |
 
 ## Das bekommt ihr
@@ -29,6 +35,8 @@ Windows zeigt bei Programmen, die es noch nicht kennt, einen blauen Hinweis: **W
 * **Im Spiel:** Loot Council mit Abstimmung, Wunschlisten und Notizen, eine Prüfung von Flasks, Essen, Ölen und Verzauberungen vor dem Pull und Boss-Rekorde.
 * **Auf der Webseite:** Loot-Historie, Raid-Setups, Gildenliste mit Berufen, Consumables je Bosskampf, Warcraft Logs mit Rekorden und Speed-Rang. Sie geht auch als App am Handy, mit Mitteilung, wenn das Setup steht.
 * **In Discord:** Raid-Zusammenfassungen und Setups in eurem Kanal, Anmeldungen aus Raid-Helper.
+
+![Die Webseite](docs/website.png)
 
 ## Schlüssel und Daten
 
@@ -38,7 +46,8 @@ Windows zeigt bei Programmen, die es noch nicht kennt, einen blauen Hinweis: **W
 
 ## Aktualisieren
 
-Die neueste NexLoot Setup.exe starten und **Aktualisieren** wählen. Eure Daten bleiben.
+Die neueste NexLoot-Setup.exe starten und **Aktualisieren** wählen. Eure Daten bleiben. Gibt es eine neue Version, sehen
+Offiziere das auf der Webseite.
 
 ## Entfernen
 

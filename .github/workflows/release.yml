@@ -1,0 +1,35 @@
+name: Release
+# Push a branch release/1.0.0 (same version as version.json): builds and tests on Windows, then creates the release.
+on:
+  push:
+    branches: ['release/*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check version
+        shell: bash
+        run: test "$(python -c "import json; print(json.load(open('version.json'))['version'])")" = "${GITHUB_REF_NAME#release/}"
+      - name: Pack
+        run: python tools/pack.py installer/payload.zip
+      - name: Build
+        run: |
+          dotnet build installer/NexLootSetup.csproj -c Release -o out/release --nologo
+          dotnet build installer/NexLootSetup.csproj -c Release -o out/test -p:NexTest=1 --nologo
+      - name: Test on Windows
+        run: |
+          pip install --quiet playwright
+          python test/t_windows.py "out/test/NexLoot Setup.exe" "out/release/NexLoot Setup.exe"
+      - name: Release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V="${GITHUB_REF_NAME#release/}"
+          cp "out/release/NexLoot Setup.exe" NexLoot-Setup.exe
+          sed "s/SHA256/$(sha256sum NexLoot-Setup.exe | cut -d' ' -f1)/" "docs/release-$V.md" > notes.md
+          gh release create "v$V" NexLoot-Setup.exe --target "$GITHUB_SHA" --title "NexLoot Setup $V" --notes-file notes.md

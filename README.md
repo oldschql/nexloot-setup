@@ -7,8 +7,8 @@ database, all connected. Nothing runs on somebody else's server. You own both ac
 
 ## Set up your guild
 
-1. Download **NexLoot Setup.exe** from [Releases](https://github.com/oldschql/nexloot-setup/releases/latest) and start it.
-2. Choose **New setup** and follow the seven steps. It takes about 15 minutes.
+1. Download **NexLoot-Setup.exe** from [Releases](https://github.com/oldschql/nexloot-setup/releases/latest) and start it.
+2. Choose **New setup** and follow the seven steps.
 3. At the end the setup opens your website. Sign in with Discord and you are the first officer.
 
 You need Windows 10 or 11, an email address and a Discord account. The setup guides you through creating the free
@@ -16,10 +16,16 @@ accounts at [Supabase](https://supabase.com) (database) and [Netlify](https://ne
 
 Windows may show a blue notice for programs it does not know yet: choose **More info**, then **Run anyway**.
 
+This is the first version. If a step gets stuck, please open an [issue](https://github.com/oldschql/nexloot-setup/issues)
+and add a screenshot. The setup remembers where you were, so you can start it again at any time. The companion app that
+runs in the background is in German only for now.
+
+![The setup window](docs/setup.png)
+
 | Who | What they need |
 |---|---|
-| Guild leader | NexLoot Setup.exe, once |
-| Officers | NexLoot Setup.exe, **I have a connection code** |
+| Guild leader | NexLoot-Setup.exe, once |
+| Officers | NexLoot-Setup.exe, **I have a connection code** |
 | Everyone else | The addon NexLoot from CurseForge, and the website |
 
 ## What you get
@@ -27,6 +33,8 @@ Windows may show a blue notice for programs it does not know yet: choose **More 
 * **In game:** loot council with votes, wishlists and notes, a check for flasks, food, oils and enchants before the pull, and boss records.
 * **On the website:** loot history, raid setups, guild roster with professions, consumables per boss fight, Warcraft Logs with records and speed ranks. It also works as an app on the phone, with a notification when the setup is ready.
 * **In Discord:** raid summaries and setups in your channel, sign-ups from Raid-Helper.
+
+![The website](docs/website.png)
 
 ## Keys and data
 
@@ -36,7 +44,7 @@ Windows may show a blue notice for programs it does not know yet: choose **More 
 
 ## Update
 
-Start the latest NexLoot Setup.exe and choose **Update**. Your data stays.
+Start the latest NexLoot-Setup.exe and choose **Update**. Your data stays. Officers see a note on the website when there is a new version.
 
 ## Remove
 

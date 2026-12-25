@@ -5,7 +5,7 @@ on:
   pull_request:
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 jobs:
   windows:
     runs-on: windows-latest
@@ -41,12 +41,3 @@ jobs:
         with:
           name: NexLoot-Setup
           path: out/release/NexLoot Setup.exe
-      # Only while the project is private: puts the results where they can be looked at. Remove before going public.
-      - name: Keep results
-        if: always()
-        shell: bash
-        run: |
-          mkdir -p r && cp bilder/*.png r/ 2>/dev/null || true
-          cp "out/release/NexLoot Setup.exe" r/ || true
-          cd r && git init -q && git checkout -q -b ci-results && git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -q -m results
-          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-results
