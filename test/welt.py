@@ -9,8 +9,8 @@ except ImportError: inst_db = None
 class Welt:
     SB, NL, DC = 'sbp_' + 'ab12' * 10, 'nfp_' + 'Zx9' * 14, ('123456789012345678', 'S' * 20 + '_-' + 'x' * 10)
     WCL = ('9f1c2d3e-0000-4a5b-8c6d-112233445566', 'W' * 40); RH = ('R' * 40, '223344556677889900'); HOOK = 'https://discord.com/api/webhooks/1122334455667788/' + 'H' * 68
-    def __init__(s, orgs=0, langsam=3):
-        s.log, s.lock = [], threading.RLock(); s.orgs = [dict(id='org%d' % i, slug='org%d' % i, name='Org %d' % i) for i in range(orgs)]; s.proj, s.sites, s.taken = {}, {}, {'nexloot', 'vergeben'}
+    def __init__(s, orgs=0, langsam=3, plan0='free'):
+        s.log, s.lock = [], threading.RLock(); s.orgs = [dict(id='org%d' % i, slug='org%d' % i, name='Org %d' % i, plan='free' if i else plan0) for i in range(orgs)]; s.proj, s.sites, s.taken = {}, {}, {'nexloot', 'vergeben'}
         s.langsam, s.users, s.tok, s.fehler = langsam, {}, {}, {}      # fehler: Muster -> [HTTP-Code, Antwort, wie oft]
         w = s
         if inst_db: s.S = Services(); s.E = Edge(s.S)
@@ -53,8 +53,9 @@ class Welt:
         if h.get('authorization') != 'Bearer ' + s.SB: return 401, {'message': 'Unauthorized'}
         j = json.loads(body) if body and h.get('content-type', '').startswith('application/json') else None
         if p == 'v1/organizations':
-            if m == 'POST': o = dict(id='orgneu', slug='orgneu', name=j['name']); s.orgs.append(o); return 201, o
-            return 200, s.orgs
+            if m == 'POST': o = dict(id='orgneu%d' % len(s.orgs), slug='orgneu%d' % len(s.orgs), name=j['name'], plan='free'); s.orgs.append(o); return 201, {k: o[k] for k in ('id', 'slug', 'name')}
+            return 200, [{k: o[k] for k in ('id', 'slug', 'name')} for o in s.orgs]
+        if p.startswith('v1/organizations/'): o = [o for o in s.orgs if o['slug'] == p[17:]]; return (200, o[0]) if o else (404, {'message': 'nix'})
         if p == 'v1/projects':
             if m == 'GET': return 200, [s.pub(x) for x in s.proj.values()]
             assert j['region_selection']['type'] == 'smartGroup' and j['region_selection']['code'] in ('emea', 'americas', 'apac') and len(j['db_pass']) >= 20 and any(o['slug'] == j['organization_slug'] for o in s.orgs), j

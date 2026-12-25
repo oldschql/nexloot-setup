@@ -83,7 +83,7 @@ namespace NexLootSetup
                     "saved", saved == null ? null : Json.Obj("guild", Json.Str(saved, "guild"), "done", Json.Bool(saved, "done")),
                     "wow", Json.Obj("searched", searched, "sel", wow == null ? null : wow.Json(), "list", found.Take(8).Select(w => (object)w.Json()).ToList(), "addonNew", p.AddonVersion, "newer", wow != null && wow.Addon != "" && Wow.Newer(p.AddonVersion, wow.Addon)),
                     "g", Json.Obj("guild", guild, "char", ch, "region", region, "server", server, "lang", lang),
-                    "db", Json.Obj("key", sbKey == "" ? null : Mask(sbKey), "orgs", orgs.Select(x => (object)Json.Obj("id", Supabase.Slug(x), "name", Json.Str(x, "name"))).ToList(), "org", org, "pr", pr, "busy", sbBusy, "err", sbErr),
+                    "db", Json.Obj("key", sbKey == "" ? null : Mask(sbKey), "orgs", orgs.Select(x => (object)Json.Obj("id", Supabase.Slug(x), "name", Json.Str(x, "name"), "plan", Json.Str(x, "plan"))).ToList(), "org", org, "pr", pr, "busy", sbBusy, "err", sbErr),
                     "web", Json.Obj("key", nlKey == "" ? null : Mask(nlKey), "user", nlUser, "name", siteName, "url", siteUrl, "busy", nlBusy, "err", nlErr, "free", freeState, "freeName", freeName),
                     "dc", Json.Obj("redirect", pr == "" ? "" : Url() + "/auth/v1/callback", "id", dcId, "secret", dcSecret != "", "ok", dcOk, "busy", dcBusy, "err", dcErr),
                     "code", Json.Obj("ok", codeJ != null, "guild", codeJ == null ? "" : guild, "err", codeErr), "other", other, "takeOver", takeOver, "inst", inst,
@@ -237,7 +237,9 @@ namespace NexLootSetup
             lock (lk) { if (sbBusy != "") return; sbBusy = "key"; sbErr = ""; }
             try
             {
-                var o = new Supabase(k).Orgs(); lock (lk) { sbKey = k; orgs = o; if (org == "" || !o.Any(x => Supabase.Slug(x) == org)) org = o.Count > 0 ? Supabase.Slug(o[0]) : ""; }
+                // Bezahlte Organisationen nur, wenn der Mensch sie selbst wählt: dort kostet jedes weitere Projekt Geld
+                var b = new Supabase(k); var o = b.Orgs(); foreach (var x in o.Take(8)) ((Dictionary<string, object>)x)["plan"] = b.PlanOf(Supabase.Slug(x));
+                var frei = o.FirstOrDefault(x => Json.Str(x, "plan") == "free"); lock (lk) { sbKey = k; orgs = o; if (org == "" || !o.Any(x => Supabase.Slug(x) == org)) org = frei != null ? Supabase.Slug(frei) : "neu"; }
                 if (mode == "update") FindInst(k);
             }
             catch (UserEx e) { lock (lk) { sbErr = e.Message; if (e.Id == "sbkey") sbKey = ""; } }
@@ -285,9 +287,9 @@ namespace NexLootSetup
             string k, o; lock (lk) { if (sbKey == "") throw new UserEx(T("Der Schlüssel fehlt noch.", "The key is still missing.")); if (pr != "") { page = "web"; return; } if (sbBusy != "") return; sbBusy = "create"; sbErr = ""; k = sbKey; o = org; }
             try
             {
-                var s = new Supabase(k); string name = "NexLoot " + guild, r = "";
+                var s = new Supabase(k); string name = "NexLoot " + NameFor(guild), r = "";
                 foreach (var x in s.Projects()) if (Json.Str(x, "name") == name && !Regex.IsMatch(Json.Str(x, "status"), "REMOVED|GOING_DOWN|INIT_FAILED")) r = Supabase.Ref(x);      // schon angelegt (Abbruch danach)
-                if (r == "") r = s.Create(s.Org(o, guild), name, region);
+                if (r == "") r = s.Create(s.Org(o, NameFor(guild)), name, region);
                 lock (lk) { pr = r; anon = ""; page = "web"; }
             }
             catch (UserEx e) { if (e.Id == "sbkey") lock (lk) sbKey = ""; throw; }

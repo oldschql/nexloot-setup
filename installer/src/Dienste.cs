@@ -23,13 +23,13 @@ namespace NexLootSetup
             throw new UserEx("Supabase, " + what + ": " + (why == "" ? "HTTP " + r.Code : why + " (" + r.Code + ")"));
         }
         public List<object> Orgs() { return Json.List(Check(Web.Retry(3, () => Web.Get(Api + "/organizations", key)), T("Konto lesen", "reading the account")).J); }
+        // Tarif einer Organisation (free, pro, team ...); "" = nicht feststellbar
+        public string PlanOf(string slug) { try { return Json.Str(Check(Web.Retry(2, () => Web.Get(Api + "/organizations/" + Uri.EscapeDataString(slug), key)), "Tarif").J, "plan"); } catch (UserEx) { return ""; } }
         public List<object> Projects() { return Json.List(Check(Web.Retry(3, () => Web.Get(Api + "/projects", key)), T("Projekte lesen", "reading projects")).J); }
         // Kennung (slug) der Organisation, in der das Projekt liegen soll; ohne Organisation wird eine angelegt
         public string Org(string wish, string guild)
         {
-            var l = Orgs();
-            foreach (var o in l) if (wish != "" && (Json.Str(o, "slug") == wish || Json.Str(o, "id") == wish)) return Slug(o);
-            if (l.Count > 0) return Slug(l[0]);
+            if (wish != "" && wish != "neu") foreach (var o in Orgs()) if (Json.Str(o, "slug") == wish || Json.Str(o, "id") == wish) return Slug(o);
             return Slug(Check(Web.Send("POST", Api + "/organizations", key, Json.Obj("name", guild)), T("Organisation anlegen", "creating the organization")).J);
         }
         public static string Slug(object o) { string s = Json.Str(o, "slug"); return s == "" ? Json.Str(o, "id") : s; }
